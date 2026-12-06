@@ -1,178 +1,1847 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>特战词汇特训</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0b0d10"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>WHITEOUT · 八下 Unit1-5 词汇特战任务</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",system-ui,sans-serif}
-body{background:#0b0b0b;color:#e8e8e8;min-height:100vh;padding:16px}
-.container{max-width:720px;margin:0 auto}
-h1,h2,h3{text-align:center}
-.card{background:#151518;border:1px solid #282830;border-radius:12px;padding:20px;margin-bottom:16px}
-button{width:100%;padding:12px;border:none;border-radius:8px;font-size:16px;margin:6px 0;cursor:pointer;background:#7b4226;color:#fff}
-button.secondary{background:#222}
-button:disabled{opacity:0.45;cursor:not-allowed}
-input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px}
-.tag{display:inline-block;background:#442818;color:#ffd8b0;padding:3px 8px;border-radius:99px;margin:3px;font-size:13px}
-.stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222}
-.grid-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.stat-box{background:#19191f;padding:12px;border-radius:8px;text-align:center}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#0b0d10;color:#e6ecf2;min-height:100vh;overflow-x:hidden;
+  --f-en:"Bahnschrift","DIN Alternate","DIN Condensed","Rajdhani","Segoe UI","Arial Narrow",ui-sans-serif,sans-serif;
+  --f-cn:"PingFang SC","HarmonyOS Sans SC","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-family:var(--f-cn);
+  font-size:15px;line-height:1.6;
+  --cy:#2fd6c0; --cy-d:#1a9c8e; --am:#ffb648; --rd:#ff5340; --dim:#7f8d9c;
+  --line:#1c242e; --panel:#11161c;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 78% -10%, rgba(47,214,192,.10), transparent 60%),
+    radial-gradient(700px 500px at 8% 100%, rgba(255,182,72,.05), transparent 60%),
+    #0b0d10;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(120,160,180,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,160,180,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(circle at 50% 35%,#000 10%,transparent 78%);
+}
+#fx{position:fixed;inset:0;z-index:80;pointer-events:none}
+#app{position:relative;z-index:5;max-width:1060px;margin:0 auto;padding:0 18px 70px}
+.mono{font-family:var(--f-en),ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.kicker{font-family:var(--f-en),monospace;font-size:11px;letter-spacing:.28em;color:#5c6c7c;text-transform:uppercase;font-weight:700}
+.small{font-size:12.5px}
+.muted{color:var(--dim)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ============ HUD ============ */
+.hud{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;
+  padding:10px 2px;margin:0 -2px 14px;
+  background:linear-gradient(180deg,rgba(11,13,16,.96),rgba(11,13,16,.72) 70%,transparent);
+  backdrop-filter:blur(10px);
+}
+.hud::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(47,214,192,.45),rgba(47,214,192,.05),transparent)}
+.hud .mark{display:flex;align-items:center;gap:8px;font-family:var(--f-en);font-weight:700;letter-spacing:.16em;font-size:13px;color:#cfe0e8}
+.hud .mark i{width:6px;height:6px;background:var(--cy);box-shadow:0 0 10px var(--cy);display:block;animation:blink 2.4s infinite}
+@keyframes blink{0%,92%,100%{opacity:1}95%{opacity:.2}}
+.hud .sp{flex:1}
+.hstat{display:flex;gap:14px;font-family:var(--f-en);font-size:12px;color:#6f8091;letter-spacing:.1em}
+.hstat b{color:#d8e6ee;font-weight:700;font-size:14px}
+.hstat b.g{color:var(--cy)}
+.hstat b.a{color:var(--am)}
+.hbtn{background:transparent;border:1px solid #25313d;color:#8b9aa8;border-radius:2px;
+  padding:5px 10px;font-size:11.5px;font-family:var(--f-en);letter-spacing:.14em;cursor:pointer;transition:.15s}
+.hbtn:hover{border-color:var(--cy);color:var(--cy)}
+
+/* ============ 控件 ============ */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid #2a3a47;background:#141b22;color:#dce8ef;
+  padding:13px 24px;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  letter-spacing:.04em;transition:.15s;border-radius:2px;
+}
+.btn:hover{border-color:#3f5b6b;background:#18212a}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(135deg,#2fd6c0,#159d8d);border-color:#2fd6c0;color:#03201c;box-shadow:0 0 0 1px rgba(47,214,192,.25),0 8px 26px -10px rgba(47,214,192,.6)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.warn{background:linear-gradient(135deg,#ffc25a,#e29a1e);border-color:#ffb648;color:#2a1a00;box-shadow:0 8px 26px -10px rgba(255,182,72,.6)}
+.btn.ghost{background:transparent;border-color:#23303c;color:#93a3b1}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+
+.panel{
+  position:relative;background:linear-gradient(180deg,rgba(20,27,34,.92),rgba(13,17,22,.95));
+  border:1px solid #1d2833;border-radius:2px;padding:20px;
+}
+.panel::before,.panel::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;border:1px solid rgba(47,214,192,.5)}
+.panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+
+/* ============ 启动 ============ */
+.boot{min-height:86vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 0}
+.opid{font-family:var(--f-en);font-size:12px;letter-spacing:.42em;color:#4e5f6f;margin-bottom:16px}
+.big{font-family:var(--f-en);font-weight:700;font-size:clamp(46px,11vw,92px);line-height:.95;letter-spacing:.06em;
+  background:linear-gradient(180deg,#ffffff 10%,#9fdfd6 55%,#2fd6c0 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(47,214,192,.28));}
+.sub{font-size:13.5px;color:#8496a6;margin-top:12px;letter-spacing:.06em}
+.radar{margin:22px 0 4px;position:relative;width:200px;height:200px;border-radius:50%;
+  border:1px solid rgba(47,214,192,.22);
+  background:
+    radial-gradient(circle, rgba(47,214,192,.07) 0%, transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(47,214,192,.14) 0 1px, transparent 1px 33px);}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, rgba(47,214,192,.55), rgba(47,214,192,.15) 40deg, transparent 95deg);
+  animation:spin 3.6s linear infinite;mask:radial-gradient(circle,transparent 12%,#000 60%)}
+.radar::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;
+  background:var(--am);box-shadow:0 0 14px var(--am);animation:ping 3.6s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%,70%,100%{opacity:.15}78%{opacity:1;transform:scale(1.6)}90%{opacity:.4}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1b2530;border:1px solid #1b2530;margin:24px 0 18px;width:100%;max-width:560px}
+.grid3 > div{background:#0f141a;padding:14px 8px}
+.grid3 b{display:block;font-family:var(--f-en);font-size:26px;font-weight:700;color:#e9f2f7;line-height:1.1}
+.grid3 span{font-size:11px;color:#6d7f8f;letter-spacing:.18em}
+
+/* ============ 地图 ============ */
+.sect-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:16px 0 14px}
+.sect-head h2{margin:0;font-family:var(--f-en);font-size:22px;font-weight:700;letter-spacing:.14em}
+.sect-head p{margin:3px 0 0;font-size:12px;color:#6d7f8f;letter-spacing:.06em}
+.stage{
+  position:relative;margin-bottom:10px;padding:15px 16px;border:1px solid #1d2833;border-radius:2px;
+  background:linear-gradient(100deg,rgba(20,27,34,.95),rgba(12,16,20,.9));
+  transition:.2s;animation:in .4s both;
+}
+.stage:hover{border-color:#2f4453;background:linear-gradient(100deg,rgba(25,34,42,.95),rgba(14,19,24,.9))}
+.stage.locked{opacity:.45;filter:grayscale(.6)}
+.stage.clear{border-color:rgba(47,214,192,.35)}
+.stage.locked .modes{pointer-events:none;opacity:.3}
+.stage.locked .go{opacity:.42;cursor:not-allowed}
+.stage.locked:hover{border-color:#1d2833}
+.stage .top{display:flex;align-items:center;gap:14px}
+.stage .no{
+  flex:0 0 44px;height:44px;display:grid;place-items:center;font-family:var(--f-en);font-weight:700;font-size:18px;
+  border:1px solid #2a3a47;color:#8fa1b0;background:#0e1319;
+}
+.stage.clear .no{border-color:rgba(47,214,192,.5);color:var(--cy);background:rgba(47,214,192,.07)}
+.stage .body{flex:1;min-width:0}
+.stage .t1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.stage .t1 b{font-size:15px;font-weight:700;letter-spacing:.02em}
+.stage .t1 em{font-style:normal;font-family:var(--f-en);font-size:11px;letter-spacing:.16em;color:#61717f}
+.stage .bar{height:3px;background:#18202a;margin-top:8px;overflow:hidden}
+.stage .bar i{display:block;height:100%;background:linear-gradient(90deg,#1a9c8e,#2fd6c0);transition:width .6s}
+.stage .meta{font-family:var(--f-en);font-size:11.5px;color:#6d7f8f;letter-spacing:.08em;margin-top:5px}
+.stage .go{
+  flex:0 0 auto;padding:8px 16px;border:1px solid #2a3a47;background:#131a21;color:#c6d6e0;
+  font-family:var(--f-en);font-weight:700;letter-spacing:.14em;font-size:12px;cursor:pointer;transition:.15s;
+}
+.stage .go:hover{background:var(--cy);color:#04211f;border-color:var(--cy)}
+.modes{display:flex;gap:6px;margin-top:10px}
+.mb{
+  flex:1;border:1px solid #212d38;background:#0e141a;color:#8fa1b0;padding:7px 6px;border-radius:2px;
+  font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;display:flex;justify-content:center;gap:6px;align-items:center;
+}
+.mb:hover{border-color:#37515f;color:#cfe0e8}
+.mb small{font-family:var(--f-en);font-size:10.5px;color:#5d6d7b;letter-spacing:.06em}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ 情报预扫 ============ */
+.intel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px;margin:14px 0}
+.ic{
+  position:relative;padding:9px 11px;border:1px solid #1b242e;background:#0d1217;cursor:pointer;
+  transition:.14s;border-left:2px solid #2a3743;
+}
+.ic:hover{border-color:#2f4453;background:#101820}
+.ic.lv3{border-left-color:var(--am)}
+.ic.lv2{border-left-color:var(--cy)}
+.ic.lv1{border-left-color:#41525f}
+.ic b{display:block;font-size:13.5px;font-weight:600;color:#dbe7ef;word-break:break-word;line-height:1.35;padding-right:10px}
+.ic .pos{font-family:var(--f-en);font-size:10.5px;color:#5d6d7b;letter-spacing:.06em;margin-left:4px}
+.ic .cn{display:none;font-size:11.5px;color:#3fd2bf;margin-top:3px;line-height:1.45}
+.ic.open .cn{display:block}
+.ic .tag{position:absolute;right:7px;top:8px;width:5px;height:5px;border-radius:50%;background:#2a3743}
+.ic.lv3 .tag{background:var(--am);box-shadow:0 0 8px var(--am)}
+.ic.lv2 .tag{background:var(--cy)}
+.legend{display:flex;gap:16px;font-size:11.5px;color:#7f8d9c;margin:8px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:middle}
+.legend .a{background:var(--am)}.legend .b{background:var(--cy)}.legend .c{background:#41525f}
+
+/* ============ 战斗 ============ */
+.combat-top{display:flex;align-items:center;gap:12px;margin:12px 0 10px;font-family:var(--f-en);font-size:12px;color:#6f8091;letter-spacing:.09em}
+.ammo{flex:1;height:6px;background:#151d25;position:relative;overflow:hidden}
+.ammo i{display:block;height:100%;background:linear-gradient(90deg,#1a9c8e,#2fd6c0);transition:width .3s}
+.combo{color:var(--am);font-weight:700;opacity:0;transition:.2s;font-size:13px}
+.combo.on{opacity:1}
+
+.qframe{
+  position:relative;padding:44px 22px 26px;border:1px solid #202b36;border-radius:2px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(47,214,192,.07),transparent 62%),linear-gradient(180deg,#10161c,#0b0f13);
+  min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  animation:qin .26s ease-out both;
+}
+@keyframes qin{from{opacity:0;transform:translateX(14px) scale(.99)}to{opacity:1;transform:none}}
+.qframe::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(#2fd6c0,#2fd6c0) left top/14px 1px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) left top/1px 14px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) right top/14px 1px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) right top/1px 14px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) left bottom/14px 1px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) left bottom/1px 14px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) right bottom/14px 1px no-repeat,
+    linear-gradient(#2fd6c0,#2fd6c0) right bottom/1px 14px no-repeat;
+  opacity:.55}
+.qtag{position:absolute;top:11px;left:14px;font-family:var(--f-en);font-size:10px;letter-spacing:.2em;font-weight:700;
+  color:#5d6d7b;border:1px solid #23303c;padding:3px 8px;border-radius:2px}
+.qtag.hot{color:var(--am);border-color:rgba(255,182,72,.45)}
+.lvbadge{position:absolute;top:11px;right:14px;font-family:var(--f-en);font-size:10px;letter-spacing:.14em;
+  padding:3px 8px;border:1px solid;border-radius:2px}
+.lvbadge.n3{color:var(--am);border-color:rgba(255,182,72,.45);background:rgba(255,182,72,.07)}
+.lvbadge.n2{color:#5fcfc0;border-color:rgba(47,214,192,.35)}
+.lvbadge.n1{color:#7d8d9b;border-color:#2a3743}
+.prompt{font-family:var(--f-en);font-size:clamp(30px,7.4vw,46px);font-weight:700;letter-spacing:.02em;line-height:1.18;color:#fff;word-break:break-word;text-align:center}
+.prompt.cn{font-family:var(--f-cn);font-size:clamp(21px,5.4vw,28px);font-weight:700;color:#dbe7ef}
+.spellhint{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.spellhint .sl{width:22px;height:30px;border:1px solid #1e2a35;border-bottom:2px solid #3a4f61;
+  background:rgba(10,15,20,.65);display:grid;place-items:center;border-radius:1px;
+  font-family:var(--f-en);font-size:17px;font-weight:700;color:#7fd6c8;line-height:1}
+.spellhint .gap{width:8px}
+.hintline{margin-top:10px;font-family:var(--f-en);font-size:13px;color:#5d6d7b;letter-spacing:.22em}
+.spk{position:absolute;top:44px;right:14px;width:30px;height:30px;border:1px solid #2a3743;background:#0d1319;
+  color:#7fd6c8;cursor:pointer;display:grid;place-items:center;font-size:13px;transition:.15s;border-radius:2px}
+.spk:hover{border-color:var(--cy);background:#101a20}
+
+.sent{font-size:clamp(16.5px,4.2vw,19px);line-height:1.85;color:#e9f1f7;text-align:left;width:100%;max-width:720px}
+.sent u{text-decoration:none;color:var(--am);font-weight:700;border-bottom:2px solid rgba(255,182,72,.6);padding:0 3px}
+
+.opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+.opt{
+  width:100%;text-align:left;background:#0d1319;border:1px solid #1f2a35;color:#dbe7ef;
+  padding:13px 15px;font-size:14.5px;font-family:inherit;cursor:pointer;transition:.12s;line-height:1.5;
+  display:flex;align-items:center;gap:12px;border-radius:2px;
+}
+.opt:hover:not(.lock){border-color:#3a5765;background:#111a21;transform:translateX(2px)}
+.opt .k{flex:0 0 20px;height:20px;display:grid;place-items:center;font-family:var(--f-en);font-size:11px;font-weight:700;
+  color:#6d7f8f;border:1px solid #293846;background:#0a0f14;border-radius:2px}
+.opt.long{font-size:13.5px;align-items:flex-start}
+.opt.ok{border-color:var(--cy);background:rgba(47,214,192,.09)}
+.opt.ok .k{background:var(--cy);color:#04211f;border-color:var(--cy)}
+.opt.bad{border-color:var(--rd);background:rgba(255,83,64,.09)}
+.opt.bad .k{background:var(--rd);color:#fff;border-color:var(--rd)}
+.opt.lock{cursor:default}
+.opt .opos{font-family:var(--f-en);font-size:11px;color:#74889a;letter-spacing:.04em;margin-left:auto;padding-left:10px;flex:0 0 auto}
+.opt.ok .opos{color:#5fcfc0}
+.opt.bad .opos{color:#ff9b8c}
+
+.spellbox{display:flex;gap:8px;margin-top:16px;width:100%;max-width:520px}
+.spellbox input{
+  flex:1;min-width:0;background:#0a0f14;border:1px solid #2a3743;border-radius:2px;padding:13px 14px;
+  color:#fff;font-size:18px;font-family:var(--f-en);letter-spacing:.09em;outline:none;transition:.15s
+}
+.spellbox input:focus{border-color:var(--cy);box-shadow:0 0 0 2px rgba(47,214,192,.14)}
+.spellbox .btn{padding:0 18px;flex:0 0 auto}
+
+.build{width:100%;max-width:720px}
+.slot{min-height:70px;border:1px dashed #2a3a47;background:rgba(10,15,19,.7);padding:10px;
+  display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+.slot.empty::after{content:"按正确语序点击下方词块";color:#3d4d5b;font-size:12px;padding:5px 3px}
+.pool{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{background:#141d25;border:1px solid #26333f;color:#d4e2ec;padding:7px 11px;font-size:13.5px;cursor:pointer;
+  font-family:inherit;transition:.12s;border-radius:2px;line-height:1.3;min-width:38px;text-align:center}
+.chip:hover{border-color:var(--cy);color:#9fe6dc}
+.chip.in{background:rgba(47,214,192,.1);border-color:var(--cy-d);color:#a8efe4}
+.chip:disabled{opacity:.2;cursor:default}
+.ordzh{font-size:14px;color:#a9bcca;margin-bottom:10px;text-align:left;line-height:1.6;width:100%}
+
+.fbk{margin-top:10px;padding:11px 14px;border-left:2px solid;font-size:13px;line-height:1.65;display:none;animation:in .2s both}
+.fbk.show{display:block}
+.fbk.ok{border-color:var(--cy);background:linear-gradient(90deg,rgba(47,214,192,.12),transparent 70%);color:#a5efe4}
+.fbk.no{border-color:var(--rd);background:linear-gradient(90deg,rgba(255,83,64,.12),transparent 70%);color:#ffc4bb}
+.fbk b{color:#fff;font-family:var(--f-en);font-size:15px;letter-spacing:.03em}
+.fbk .pt{color:var(--am);font-family:var(--f-en);font-size:11px;letter-spacing:.12em;margin-right:6px}
+.fbk .tip{display:block;margin-top:6px;color:#9db0be;font-size:12.5px;border-top:1px solid rgba(255,255,255,.06);padding-top:6px}
+.fbk .nx{float:right;font-family:var(--f-en);font-size:10.5px;color:#6d7f8f;letter-spacing:.14em;margin-top:2px}
+
+/* ============ 篇章 ============ */
+.passage{font-size:16px;line-height:2.15;text-align:left;color:#dbe7ef}
+.passage .bk{display:inline-flex;align-items:center;margin:0 3px;vertical-align:baseline}
+.passage .bk i{font-style:normal;color:var(--am);font-weight:700;font-family:var(--f-en);font-size:15px}
+.passage input{background:transparent;border:none;border-bottom:1.5px solid #33455f;color:#7fd6c8;
+  font-family:var(--f-en);font-size:15.5px;padding:0 2px 1px;outline:none;letter-spacing:.05em;transition:.15s}
+.passage input:focus{border-color:var(--cy);background:rgba(47,214,192,.06)}
+.passage input.good{border-color:var(--cy);color:#a5efe4}
+.passage input.bad{border-color:var(--rd);color:#ffb3ab}
+
+/* ============ 结算 ============ */
+.result-head{text-align:center;padding:26px 0 10px}
+.bignum{font-family:var(--f-en);font-size:76px;font-weight:700;line-height:.95;
+  background:linear-gradient(180deg,#fff,#7fd6c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result-head p{margin:8px 0 0;font-size:13px;color:#7f8d9c;letter-spacing:.05em}
+.verdict{display:inline-block;margin-top:12px;font-family:var(--f-en);font-size:12px;letter-spacing:.24em;
+  padding:5px 14px;border:1px solid rgba(47,214,192,.45);color:var(--cy)}
+.verdict.bad{border-color:rgba(255,83,64,.5);color:#ff8a78}
+
+.wronglist{margin-top:16px;border-top:1px solid #1b242e;padding-top:12px}
+.wronglist h4{margin:0 0 8px;font-family:var(--f-en);font-size:11.5px;letter-spacing:.22em;color:#6d7f8f;font-weight:700}
+.wr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #161e26;font-size:13.5px}
+.wr:last-child{border:none}
+.wr b{color:#e6ecf2;font-weight:600}
+.wr .pp{font-family:var(--f-en);font-size:11px;color:#5d6d7b;margin-left:5px}
+.wr span{color:#8b9aa8;font-size:12.5px;text-align:right;max-width:56%}
+
+.diag{margin-top:12px}
+.dr{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px}
+.dr .n{flex:0 0 108px;color:#93a3b1;font-size:11.5px;white-space:nowrap;letter-spacing:.01em}
+.dr .g{flex:1;height:6px;background:#151d25;overflow:hidden}
+.dr .g i{display:block;height:100%}
+.dr .v{flex:0 0 46px;text-align:right;font-family:var(--f-en);font-size:12px;color:#7f8d9c}
+
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:#1b2530;border:1px solid #1b2530;margin-top:14px}
+.statgrid > div{background:#0f141a;padding:12px}
+.statgrid b{display:block;font-family:var(--f-en);font-size:22px;font-weight:700;color:#e9f2f7}
+.statgrid span{font-size:11px;color:#6d7f8f;letter-spacing:.14em}
+
+.empty{text-align:center;padding:34px 10px;color:#5d6d7b;font-size:13px}
+
+/* ============ 特效 ============ */
+.shake{animation:shk .18s linear}
+@keyframes shk{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(-3px,1px)}
+  50%{transform:translate(2px,-2px)}
+  75%{transform:translate(-1px,2px)}
+}
+.hitflash{position:fixed;inset:0;z-index:85;pointer-events:none;
+  background:radial-gradient(circle at 50% 58%,rgba(47,214,192,.34),rgba(47,214,192,.06) 42%,transparent 68%);
+  animation:hf .38s ease-out forwards}
+@keyframes hf{0%{opacity:0;transform:scale(1.06)}18%{opacity:1}100%{opacity:0;transform:scale(1)}}
+.missfx{position:fixed;inset:0;z-index:85;pointer-events:none;
+  box-shadow:inset 0 0 120px rgba(255,60,40,.42),inset 0 0 24px rgba(255,90,60,.28);
+  animation:mf .5s ease-out forwards}
+.missfx::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,83,64,.16) 0 2px,transparent 2px 5px);
+  animation:scan .5s linear}
+@keyframes mf{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes scan{from{background-position-y:0}to{background-position-y:40px}}
+.scanline{position:fixed;left:0;right:0;height:2px;z-index:86;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(47,214,192,.85),transparent);
+  animation:sl .42s linear forwards;box-shadow:0 0 22px rgba(47,214,192,.8)}
+@keyframes sl{0%{top:-2%;opacity:0}12%{opacity:1}100%{top:102%;opacity:0}}
+
+@media(max-width:600px){
+  .grid3 b{font-size:20px}
+  .bignum{font-size:58px}
+  .modes{flex-wrap:wrap}
+  .mb{flex:1 1 30%}
+  .intel-grid{grid-template-columns:repeat(2,1fr)}
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  /* HUD 紧凑版 */
+  .hud{gap:7px;padding:8px 0}
+  .hud .mark{font-size:10.5px;letter-spacing:.08em;gap:5px}
+  .hud .mark span{letter-spacing:.06em}
+  .hstat{gap:9px;font-size:9.5px;letter-spacing:.04em}
+  .hstat b{font-size:12px}
+  .hstat span:first-child{display:none}
+  .hbtn{padding:4px 7px;font-size:10px;letter-spacing:.04em;white-space:nowrap}
+  .sect-head{flex-wrap:wrap;align-items:flex-start}
+  .stage{padding:13px 12px}
+  .stage .top{gap:10px}
+  .stage .no{flex:0 0 34px;height:34px;font-size:15px}
+  .stage .t1 b{font-size:14px}
+  .stage .t1 em{font-size:10px}
+  .stage .go{padding:6px 10px;font-size:10.5px}
+  .mb{font-size:11px;padding:7px 4px}
+  .mb small{display:none}
+  .qframe{padding:40px 14px 20px}
+  .opt{padding:12px 12px;font-size:14px;gap:9px}
+  .panel{padding:16px 14px}
+  .sent{font-size:16px;line-height:1.9}
+  .passage{font-size:15px;line-height:2.05}
+  .wr span{max-width:52%;font-size:12px}
+  .result-head .kicker{font-size:10px;letter-spacing:.18em}
+}
+/* 档案 / 战绩码 / 教官终端 */
+.fld{width:100%;background:#0e141a;border:1px solid #223240;color:#dbe7ef;padding:12px 14px;
+  font-family:var(--f-en),monospace;font-size:15px;letter-spacing:.06em;outline:none;margin-top:10px}
+.fld:focus{border-color:#2fd6c0;box-shadow:0 0 0 2px rgba(47,214,192,.12)}
+textarea.fld{min-height:112px;resize:vertical;line-height:1.7;font-size:12.5px}
+.codebox{background:#0a1015;border:1px dashed #2c4250;padding:14px;word-break:break-all;
+  font-family:var(--f-en),monospace;font-size:12px;line-height:1.85;color:#7fe6d6;letter-spacing:.02em}
+.sq{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.sq th,.sq td{border-bottom:1px solid #1c2833;padding:8px 6px;text-align:left;vertical-align:top}
+.sq th{color:#5c6c7c;font-family:var(--f-en),monospace;font-size:10.5px;letter-spacing:.16em;font-weight:700}
+.sq td b{font-family:var(--f-en),monospace;letter-spacing:.04em}
+.sq tr:hover td{background:#0f161d}
+.pill{display:inline-block;padding:1px 7px;border:1px solid #2a3d4a;font-size:10.5px;color:#8fa3b3;margin:1px 3px 1px 0}
+.warn{color:#ffb648}
+/* 我的记录 */
+.rclist{margin-top:4px}
+.rc{background:#0f151b;border:1px solid #1b2833;border-left:2px solid #263845;
+  padding:11px 13px;margin-bottom:8px}
+.rc:hover{border-left-color:#2fd6c0}
+.rc .rct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rc .rct b{font-size:13px;font-weight:600;color:#cfe0ec}
+.rc .rct span{font-size:11px;color:#5c6c7c;letter-spacing:.02em;white-space:nowrap}
+.rc .rcb{display:flex;align-items:baseline;gap:10px;margin-top:5px}
+.rc .rcp{font-family:var(--f-en),monospace;font-size:22px;font-weight:700;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rc .rcm{font-size:11.5px;color:#7f8d9c}
+.rc .rcw{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px}
+.rc .rcw i{font-style:normal;font-family:var(--f-en),monospace;font-size:11px;
+  padding:1px 6px;border:1px solid #3a2a20;color:#e0a06a;background:#1a1410}
+.recempty{padding:26px 0;text-align:center;color:#5c6c7c;font-size:13px}
 </style>
 </head>
 <body>
-<div class="container" id="app"></div>
-
+<!-- 接云端：全文搜索 const CLOUD= ，把 url 与 key 两行填成你自己的 Supabase 值；留空则纯离线运行 -->
+<canvas id="fx"></canvas>
+<div id="app"></div>
 <script>
-const STORAGE_KEY = "vocabQuestRecords";
-const state = {
-  screen: "home",
-  records: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
-  vocab: [],
-  pool: [],
-  current: null,
-  score: 0,
-  total: 0,
-  wrong: [],
-  sessionStart: null,
-  sessionName: ""
+/* 词库：人教版（2024 新版）八下 U1-5，[英文,释义,词性,等级 3核心/2大纲/1拓展] */
+const UNITS = {
+1:{title:"Time to Relax",cn:"放松时光",items:[
+["calligraphy","书法","n.",3],["ski","滑雪","v.",3],["program","编写程序；程序；节目；项目","v./n.",3],
+["express","表达；表示","v.",3],["instructor","教练；指导者","n.",2],["scared","害怕的；感到惊慌的","adj.",3],
+["scared of","害怕；恐惧","phr.",3],["fear","害怕；担忧","n./v.",3],["get over","克服（困难）；解决（问题）","phr.",3],
+["up to","正在做；由某人决定","phr.",2],["poem","诗","n.",2],["single","单个的；单身的","adj.",2],
+["stroke","笔画；击球","n.",2],["give up","放弃","phr.",3],["ink","墨水","n.",2],
+["return","回来；归还","n./v.",3],["in return","作为回报","phr.",2],["deal","交易；协议；对付","n./v.",2],
+["manage","完成（困难的事）；管理","v.",3],["get into","开始做某事；进入","phr.",3],["give it a go","试一试某事","phr.",2],
+["kung fu","功夫","n.",2],["push","督促；推","v.",2],["myself","我自己","pron.",3],
+["once in a while","偶尔地；间或","phr.",3],["chat","闲聊","v./n.",3],["outing","出外游玩；远足","n.",1],
+["go on an outing","出外游玩","phr.",1],["reduce","减少","v.",3],["stress","精神压力；紧张","n.",3],
+["yoga","瑜伽","n.",2],["object","物品；宾语","n.",2],["Italian","意大利的；意大利人；意大利语","adj./n.",1],
+["programmer","程序设计员","n.",2],["allow","允许；使……成为可能","v.",3],["sense","感觉；感官","n.",2],
+["achievement","成就","n.",3],["coin","硬币","n.",2],["stamp","邮票","n.",2],
+["teenage","青少年的","adj.",2],["postcard","明信片","n.",2],["rather","相当；更准确地说","adv.",3],["rather than","而不是；而非","phr.",3],
+["old-fashioned","过时的；守旧的","adj.",2],["foreign","外国的；国外的","adj.",3],["dream of","梦想；希望","phr.",3],
+["suggestion","建议；提议","n.",3],["failure","失败","n.",2],["inspire","激励；鼓舞","v.",3],
+["strict","严厉的；严格的","adj.",3],["surprisingly","出人意料地；惊人地","adv.",2],["so far","到目前为止","phr.",3],
+["stage","舞台；阶段","n.",2],["importantly","重要地","adv.",1]
+]},
+2:{title:"Stay Healthy",cn:"保持健康",items:[
+["ourselves","我们自己","pron.",3],["sore","疼痛的；酸痛的","adj.",3],["throat","喉咙","n.",3],
+["stomachache","胃痛；肚子疼","n.",3],["headache","头痛","n.",3],["toothache","牙痛","n.",3],
+["backache","背痛；腰痛","n.",2],["press","压；按；挤；推","v.",2],["nosebleed","鼻出血","n.",2],
+["dentist","牙科医生","n.",2],["fever","发烧","n.",3],["stomach","胃；腹部","n.",3],
+["avoid","避免；防止","v.",3],["gas","气体；燃气","n.",3],["ache","疼痛","n./v.",2],
+["X-ray","X光照片；X射线","n.",2],["careless","不小心的；粗心的","adj.",3],["runny","流鼻涕的；流眼泪的","adj.",2],
+["cough","咳嗽","n./v.",3],["bruised","受了瘀伤的","adj.",1],["suffer","受苦；遭受","v.",3],
+["suffer from","受苦；受折磨","phr.",3],["take a seat","坐下","phr.",2],["take one's temperature","给某人量体温","phr.",3],
+["test","检查；测验","n./v.",3],["flu","流行性感冒","n.",3],["medicine","药；医学","n.",3],
+["mask","口罩","n.",2],["virus","病毒","n.",2],["stop ... from doing","防止……；阻止……","phr.",3],
+["description","描写；形容","n.",2],["patient","病人；有耐心的","n./adj.",3],["injury","伤害；损伤","n.",3],
+["illness","疾病","n.",3],["knife","刀","n.",2],["clear","清晰的；清楚的；清理","adj./v.",3],
+["pain","疼痛；痛苦","n.",3],["what's more","更有甚者；更为重要的是","phr.",3],["brightness","亮度","n.",1],
+["environment","环境","n.",3],["cross","穿越；横过；交叉","v.",3],["catch fire","着火","phr.",3],
+["themselves","他（她、它）们自己","pron.",3],["fry","油炸；油煎；油炒","v.",2],["turn on","接通（电流等）；打开","phr.",3],
+["stove","厨房灶具；炉子","n.",2],["happily","快乐地；高兴地","adv.",2],["no way","不可能；没门","phr.",2],
+["burn","燃烧；着火","v.",3],["on fire","着火；起火","phr.",3],["flame","火焰","n.",2],
+["panic","惊恐；恐慌","n.",2],["onto","向；朝","prep.",2],["throw","扔；抛","v.",3],
+["roll","（使）翻滚；滚动","v.",2],["quick","快的；迅速的","adj.",3],["be about to","即将；正要（做某事）","phr.",3],
+["stop short","突然停住","phr.",1],["aid","帮助；援助","n./v.",2],["first aid","急救","phr.",2],
+["safety","安全；安全处所","n.",3],["extinguisher","灭火器","n.",1],["eat out","上馆子吃饭；在外用餐","phr.",2],
+["tonight","在今晚；今夜","adv./n.",2],["sadly","伤心地；令人遗憾","adv.",2],["smoke","烟；吸烟；冒烟","n./v.",3],
+["unfortunately","不幸地；可惜地","adv.",3],["luckily","幸运地","adv.",3],["badly","严重地","adv.",2],
+["harm","伤害；损害","n./v.",3],["pill","药丸；药片","n.",2],["painful","疼痛的；令人痛苦的","adj.",2],
+["lie","平躺；平放","v.",3],["lie down","平躺；平卧","phr.",3],["harmful","有害的","adj.",3],
+["hit","碰撞；击；打","v.",3],["shock","震惊；使震惊","n./v.",3],["bleed","流血；出血","v.",2],
+["check","检查；查明","v.",3],["tight","疼痛的；憋气的；紧的","adj.",2],["peanut","花生","n.",2],
+["nervously","紧张不安地","adv.",2],["allergic","过敏的","adj.",3],["from now on","从现在起","phr.",3]
+]},
+3:{title:"Growing Up",cn:"成长路上",items:[
+["deal with","处理；对付","phr.",3],["emotion","情感；情绪","n.",3],["upset","难过的；沮丧的","adj.",3],
+["lonely","孤独的；寂寞的","adj.",3],["shocked","震惊的","adj.",3],["alone","独自；单独","adv.",3],
+["control","控制","v./n.",3],["anger","怒火","n.",3],["advise","建议；劝告","v.",3],
+["hurtful","伤感情的","adj.",2],["in future","今后；从今以后","phr.",2],["forgive","原谅；宽恕","v.",3],
+["fault","过错；责任","n.",2],["clear the air","尽释前嫌","phr.",1],["present","礼物","n.",2],
+["standard","标准；水平","n./adj.",2],["award","奖；奖品","n.",2],["get across","解释清楚；传达","phr.",2],
+["clearly","清楚地","adv.",2],["pressure","压力","n.",3],["purpose","目的；意图","n.",3],
+["on purpose","故意；有意地","phr.",3],["reduce by half","减少一半","phr.",1],["apologize","道歉","v.",3],
+["put oneself in sb's shoes","设身处地；处于某人的境地","phr.",2],["shut","关闭；合上","v.",2],
+["shut sb/sth away","把……关（藏）起来；隔离","phr.",1],["lastly","最后","adv.",2],["plenty","充足；丰富；大量","pron.",2],
+["plenty of","充足；大量","phr.",3],["feel blue","感到忧郁的","phr.",1],["on top of the world","欢天喜地","phr.",1],
+["all smiles","笑容满面","phr.",1],["low","沮丧的；低的","adj.",3],["in low spirits","情绪低落；精神不振","phr.",2],
+["ring","发出铃声","v.",2],["enter","进入","v.",3],["dare","敢于","v.",3],
+["everybody","每人；所有人","pron.",2],["let down","使失望","phr.",3],["be hard on","对……苛刻或过分严厉","phr.",2],
+["player","运动员；选手","n.",2],["referee","裁判","n.",2],["take back","撤回；收回","phr.",3],
+["decision","决定","n.",3],["kick oneself","（因干了蠢事等）自责或懊恼","phr.",1],["look on the bright side","从好的方面想","phr.",2],
+["score","得分；比分","n.",2],["proud","骄傲的；自豪的","adj.",3],["proud of","为……感到骄傲","phr.",3],
+["coach","教练","n.",2],["as well","也；又","phr.",3],["bit","一点儿；小块","n.",3],
+["a bit","有点儿；稍微","phr.",3],["repeat","重复","v.",3],["pull together","齐心协力；通力合作","phr.",2],
+["though","虽然；尽管","conj.",3],["even though","即使；虽然","phr.",3],["solution","解决办法；解决","n.",3],
+["joyful","高兴的；令人愉快的","adj.",2],["thankful","感谢的；感激的","adj.",2],["negative","否定的；消极的","adj.",2],
+["bully","霸凌；恐吓；恶霸","v./n.",2],["shout at sb","冲某人喊叫","phr.",3],["from time to time","不时；偶尔","phr.",3],
+["behave","表现；举止得体","v.",2],["differently","不同地","adv.",2],["physics","物理；物理学","n.",2],
+["awake","醒着的","adj.",2],["normal","正常的；普通的","adj.",2],["mad","发狂的；疯的","adj.",2],
+["mean","刻薄的；吝啬的","adj.",3],["deep","深的；有……深的","adj.",3],["take a deep breath","深呼吸","phr.",3],
+["pass away","去世（委婉说法）","phr.",2],["anybody","任何人","pron.",2],["remain","继续存在；保持不变","v.",2],
+["not only ... but also ...","不但……而且……","phr.",3]
+]},
+4:{title:"The Wonders of Nature",cn:"自然奇观",items:[
+["wonder","奇观；惊叹；琢磨；想知道","n./v.",3],["measurement","数量；测量","n.",2],["square kilometre","平方千米","phr.",2],
+["below","在（或到）……下面；少于；低于","prep./adv.",3],["level","高度；水平；程度","n.",3],["surface","表面；表层","n.",2],
+["depth","深（度）；纵深","n.",3],["dive","潜水；跳水；俯冲","v./n.",2],["research","研究；调查","v./n.",3],
+["vessel","大船；轮船","n.",1],["unusual","特别的；不寻常的","adj.",3],["bottom","底部；最下部","n.",2],
+["waterfall","瀑布","n.",2],["civilization","文明","n.",2],["means","方式；途径","n.",2],
+["development","发展；壮大","n.",3],["desert","沙漠；荒原","n.",3],["cubic","立方的","adj.",1],
+["mile","英里","n.",2],["pool","池塘；水坑","n.",2],["climber","攀登者；登山者","n.",2],
+["northern","北部的；向北的","adj.",2],["distance","距离；遥远","n.",2],["survive","生存；存活；艰难度过","v.",3],
+["condition","状态；境况","n.",3],["degree","度；度数；程度","n.",3],["cliff","悬崖；峭壁","n.",2],
+["changeable","可能变化的；易变的","adj.",2],["death","死亡；毁灭；破灭","n.",3],["determined","有决心的；坚决的","adj.",3],
+["above","在（或向）……上面；超过","prep./adv.",3],["teammate","同队队员；队友","n.",2],["shoulder","肩膀；肩部","n.",2],
+["bit by bit","一点一点地；逐渐地","phr.",2],["ladder","梯子；阶梯；途径","n.",2],["measure","测量；量度为；措施","v./n.",3],
+["successfully","成功地；顺利地","adv.",2],["risk","使……冒风险；危险；风险","v./n.",3],["curiosity","好奇心；求知欲","n.",2],
+["ambition","追求的目标；野心；雄心","n.",2],["explorer","探险者；勘探者","n.",2],["simply","仅仅；只；简单地","adv.",2],
+["risky","有危险（或风险）的","adj.",2],["southern","南部的；向南的","adj.",2],["located","位于；坐落在","adj.",2],
+["freshwater","淡水的；淡水中生长的","adj.",1],["type","类型；种类","n.",3],["attract","吸引；招引；引起","v.",3],
+["curious","好奇的；求知欲强的","adj.",3],["traveller","旅行者；游客","n.",2],["natural","自然的；天然的；天生的","adj.",3],
+["underwater","水下的；用于水下的","adj./adv.",2],["northeastern","东北的；东北方向的","adj.",1],["coast","海岸；海滨","n.",2],
+["coral","珊瑚；珊瑚虫","n.",1],["reef","礁；礁脉","n.",1],["include","包含；包括","v.",3],
+["sand","沙子","n.",2],["alive","活着；在世；有活力","adj.",3],["structure","结构（体）；构造；体系","n.",2],
+["snorkel","使用呼吸管潜泳；呼吸管","v./n.",1],["school","（鱼、鲸、海豚等的）群","n.",1],["turtle","海龟；龟","n.",1],
+["lifetime","一生；终身","n.",1]
+]},
+5:{title:"Nature's Temper",cn:"自然的脾气",items:[
+["temper","脾气；怒气","n.",3],["earthquake","地震","n.",3],["typhoon","台风","n.",2],
+["wildfire","野火","n.",2],["snowstorm","雪暴；暴风雪","n.",2],["flood","水灾；洪水；泛滥；淹没","n./v.",3],
+["drought","久旱；旱灾","n.",2],["warn","警告；提醒注意","v.",3],["do chores","做家务","phr.",2],
+["wave","波浪；波；挥手","n./v.",2],["tsunami","海啸","n.",2],["interview","采访；面试","n./v.",3],
+["possibly","可能；或许","adv.",2],["report","汇报；报道","n./v.",3],["neighbourhood","街区；邻近的地方","n.",2],
+["roof","屋顶；顶部","n.",2],["nearly","几乎；差不多；将近","adv.",3],["trouble","苦恼；困难；使忧虑；麻烦","n./v.",3],
+["relative","亲戚；亲属","n.",2],["truck","卡车","n.",2],["supply","供应（量）；补给（品）；供应","n./v.",3],
+["preparation","准备（工作）；预备","n.",3],["make preparations","作准备","phr.",2],["power","电力供应；能量；力量","n.",3],
+["soundly","（睡觉）酣畅地；完全彻底地","adv.",1],["thick","厚的；浓密的","adj.",2],["beat","敲；打","v.",2],
+["hide","躲藏；隐蔽","v.",3],["tornado","龙卷风；旋风","n.",2],["worst","最坏的；最糟的","adj./adv.",3],
+["schoolgirl","（学校的）女生","n.",1],["froth","泡；泡沫","n.",1],["refuse","拒绝；退却","v.",3],
+["security","安全；保安；保障","n.",2],["guard","卫兵；保卫","n./v.",2],["security guard","保安人员","phr.",2],
+["nearby","附近的；在附近","adj./adv.",2],["scream","尖叫","v.",2],["thankfully","幸亏；感激地","adv.",2],
+["knowledge","知识；学问","n.",3],["thinking","思考；想法","n.",2],["except for","除……之外","phr.",3],
+["as soon as","一……就……","phr.",3],["hero","英雄；男主角；偶像","n.",2],["landslide","滑坡；塌方","n.",2],
+["safeguard","保护；捍卫；安全设施","v./n.",1],["floodwater","洪水","n.",1],["manpower","劳动力；人力","n.",1],
+["heartbeat","心跳（声）","n.",1],["rescue","救援；援救；营救","n./v.",3],["heatwave","热浪","n.",1],
+["since","自……以后；既然；由于","prep./conj.",3],["southwestern","西南的；西南方向的","adj.",1],["firefighter","消防队员","n.",2],
+["volunteer","志愿者；自告奋勇者；自愿做","n./v.",3],["terribly","非常糟地；非常","adv.",2],["alarm","警报（器）；惊恐","n.",2],
+["alarm clock","闹钟","phr.",2],["wake up","醒来","phr.",3],["go off","（警报器等）突然发出巨响","phr.",2],
+["review","复习；回顾；复查","v./n.",3],["sudden","突然的；骤然的","adj.",3],["all of a sudden","突然；猛地","phr.",3],
+["thunder","雷；雷声；打雷","n./v.",2],["by the time","到……的时候","phr.",3],["usual","通常的；寻常的","adj.",3],
+["out of breath","上气不接下气","phr.",3],["rainstorm","暴风雨","n.",3],["as a result","因此","phr.",3],
+["unlucky","不幸的；不顺利的；不吉利的","adj.",2],["rainy","阴雨的；多雨的","adj.",2],["go wrong","出现问题；发生故障；搞错","phr.",2]
+]}
 };
 
-function saveRecords(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+const SENT = {
+1:[
+{t:"cloze", s:"At first I was ____ of standing on the stage, but my teacher told me to give it a go.", a:"scared", opts:["scared","scary","scare","scaring"], tip:"主语是人、表示感到害怕，用 -ed 形容词 be scared of；scary 形容事物吓人。"},
+{t:"cloze", s:"Learning to write with a brush helped me ____ my fear of making mistakes.", a:"get over", opts:["get over","get into","get off","get on"], tip:"get over 克服（困难）；get into 是开始做某事、迷上。"},
+{t:"cloze", s:"I can't decide whether to join the ski club or the chess club — it's ____ you.", a:"up to", opts:["up to","in return","so far","as well"], tip:"It's up to you. 由你决定／是你的责任。"},
+{t:"cloze", s:"He writes one ____ at a time and never rushes, so his characters look strong.", a:"stroke", opts:["stroke","stage","sense","object"], tip:"stroke 在书法中指笔画。"},
+{t:"cloze", s:"My sister does yoga every morning to ____ stress before school.", a:"reduce", opts:["reduce","refuse","repeat","return"], tip:"reduce stress 减轻压力，reduce 及物，直接跟宾语。"},
+{t:"form", s:"My cousin works as a computer ____ (program) for a big company in Shenzhen.", a:"programmer", base:"program", tip:"程序设计员是 programmer；program 作动词是编写程序。"},
+{t:"form", s:"Her ____ (express) of joy was so vivid that everyone around her smiled.", a:"expression", base:"express", tip:"形容词性物主代词 her 后面接名词：express → expression。"},
+{t:"form", s:"The ____ (instruct) told us to bend our knees before skiing down the slope.", a:"instructor", base:"instruct", tip:"instruct 是动词，表示教练、指导者要用 instructor。"},
+{t:"form", s:"Learning to play the guitar was a great ____ (achieve) for a boy of twelve.", a:"achievement", base:"achieve", tip:"a great 后面接名词：achieve → achievement。"},
+{t:"form", s:"____ (surprise), he finished the marathon in under four hours.", a:"Surprisingly", base:"surprise", tip:"修饰整句用副词，句首要大写：Surprisingly。"},
+{t:"order", zh:"我放弃了两次，才终于写好了一个字。", seq:["I","gave up","twice","before","I","managed","to write","one good character"]},
+{t:"order", zh:"学什么爱好由你决定。", seq:["It","is up to you","to decide","which hobby","to take up"]},
+{t:"trans", zh:"我花了三年时间才克服对当众讲话的恐惧。", a:"It took me three years to get over my fear of speaking in public.",
+ opts:["It took me three years to get over my fear of speaking in public.",
+       "I spent three years to get over my fear of speak in public.",
+       "It took me three years getting over my fear of speaking in public.",
+       "It took three years for me get over my fear of speaking in public."],
+ tip:"考点：It takes sb + 时间 + to do；spend time doing；for sb to do。"},
+{t:"trans", zh:"偶尔和朋友聊聊天，比一个人待在家里更能减压。", a:"Chatting with friends once in a while is a better way to reduce stress than staying at home alone.",
+ opts:["Chatting with friends once in a while is a better way to reduce stress than staying at home alone.",
+       "Chat with friends once in a while is a better way to reduce stress than stay at home alone.",
+       "Chatting with friends once in a while is a better way reducing stress than staying at home alone.",
+       "To chat with friends once in a while is better way to reduce stress than staying at home alone."],
+ tip:"动名词短语作主语谓语用单数；a better way to do sth；than 前后结构一致。"}
+],
+2:[
+{t:"cloze", s:"If you ____ from a bad headache for more than a week, you should see a doctor.", a:"suffer", opts:["suffer","support","supply","survive"], tip:"suffer from 受……折磨；四个词形近，注意辨析词义。"},
+{t:"cloze", s:"The kitchen ____ because someone left the pan on the stove and went out.", a:"caught fire", opts:["caught fire","caught a cold","caught up","caught sight"], tip:"catch fire 着火，过去式 caught；catch a cold 是感冒。"},
+{t:"cloze", s:"____ the gas when you leave the kitchen — safety comes first.", a:"Turn off", opts:["Turn off","Turn on","Turn up","Turn down"], tip:"turn off 关闭（电器、煤气、水）；turn on 才是打开。"},
+{t:"cloze", s:"The nurse took my ____ and said it was 38.5 degrees.", a:"temperature", opts:["temperature","condition","description","preparation"], tip:"take one's temperature 量体温，固定搭配。"},
+{t:"cloze", s:"She is ____ to peanuts, so she never eats anything cooked in peanut oil.", a:"allergic", opts:["allergic","harmful","painful","careless"], tip:"be allergic to 对……过敏；harmful 是有害的，主语通常是物。"},
+{t:"form", s:"He ____ (lie) down on the bed and fell asleep at once.", a:"lay", base:"lie", tip:"lie（躺）的过去式是 lay，不是 lied；lied 是 lie（说谎）的过去式。"},
+{t:"form", s:"The ____ (injure) to his knee kept him off the team for a month.", a:"injury", base:"injure", tip:"the 后面需要名词，injure → injury。"},
+{t:"form", s:"____ (luck), nobody was hurt in the accident.", a:"Luckily", base:"luck", tip:"修饰整句用副词，句首大写：Luckily / Unluckily。"},
+{t:"form", s:"She spoke ____ (nervous) before the whole class, but her voice was clear.", a:"nervously", base:"nervous", tip:"修饰动词 spoke 要用副词 nervously。"},
+{t:"form", s:"You should take your ____ (ill) seriously and rest for a few days.", a:"illness", base:"ill", tip:"ill 是形容词，作宾语要用名词 illness。"},
+{t:"order", zh:"如果你觉得不舒服，就应该躺下、深呼吸。", seq:["You should","lie down","and take","a deep breath","if you","feel sick"]},
+{t:"order", zh:"离开前请关掉炉子并打开窗户。", seq:["Please","turn off","the stove","and open","the window","before you leave"]},
+{t:"trans", zh:"他昨晚发烧，所以今天没来上学。", a:"He had a fever last night, so he didn't come to school today.",
+ opts:["He had a fever last night, so he didn't come to school today.",
+       "He has a fever last night, so he doesn't come to school today.",
+       "He had fever last night, so he didn't came to school today.",
+       "He was fever last night, so he didn't come to school today."],
+ tip:"fever 可数要加 a；last night 配一般过去时；didn't 后接动词原形。"},
+{t:"trans", zh:"如果你被烫伤了，先用凉水冲，然后立刻请大人帮忙。", a:"If you get burnt, run cold water over it first and then ask an adult for help right away.",
+ opts:["If you get burnt, run cold water over it first and then ask an adult for help right away.",
+       "If you get burn, run cold water over it first and then ask a adult for help right away.",
+       "If you are burnt, you should running cold water over it and ask adult for help right away.",
+       "If you get burnt, running cold water over it first and then asking an adult for help right away."],
+ tip:"get burnt 被烫伤；祈使句用动词原形；right away 立刻；adult 前用 an。"}
+],
+3:[
+{t:"cloze", s:"Don't ____ at your little brother just because you had a bad day at school.", a:"shout", opts:["shout","speak","say","tell"], tip:"shout at sb 冲某人喊叫；speak／say／tell 都不能直接跟 at sb 表示冲某人喊。"},
+{t:"cloze", s:"I didn't break the window ____ — it was a complete accident.", a:"on purpose", opts:["on purpose","in future","as well","from time to time"], tip:"on purpose 故意；in future 今后。"},
+{t:"cloze", s:"He felt ____ after the match because he missed the last goal.", a:"low", opts:["low","high","deep","thick"], tip:"feel low ＝ in low spirits 情绪低落。"},
+{t:"cloze", s:"It isn't easy to ____ a close friend after they let you down.", a:"forgive", opts:["forgive","forget","refuse","remain"], tip:"forgive 原谅、宽恕；let sb down 使某人失望。"},
+{t:"cloze", s:"She ____ her anger by writing down exactly how she felt.", a:"controlled", opts:["controlled","corrected","collected","connected"], tip:"control one's anger 控制怒火；contain 多指容纳、包含。"},
+{t:"form", s:"He was deeply ____ (shock) when he heard that his best friend was moving away.", a:"shocked", base:"shock", tip:"人作主语、表示感到震惊，用 -ed 形容词。"},
+{t:"form", s:"Her words were ____ (hurt), and he didn't speak to her for days.", a:"hurtful", base:"hurt", tip:"修饰 words 需要形容词 hurtful 伤感情的。"},
+{t:"form", s:"The ____ (solve) to the problem is much simpler than you think.", a:"solution", base:"solve", tip:"the ... to the problem 要用名词 solution。"},
+{t:"form", s:"I ____ (apology) to her for being late, and she forgave me at once.", a:"apologized", base:"apology", tip:"apology 是名词，谓语需要动词 apologize，过去时加 -d。"},
+{t:"form", s:"Everybody was ____ (thank) for the help they received that night.", a:"thankful", base:"thank", tip:"be thankful for 对……感激。"},
+{t:"order", zh:"生气之前，先试着设身处地为朋友想想。", seq:["Try to","put yourself","in your friend's shoes","before","you get angry"]},
+{t:"order", zh:"尽管我们偶尔会争执，最后总能齐心协力。", seq:["Even though","we argue","from time to time","we always","pull together","in the end"]},
+{t:"trans", zh:"与其把情绪憋在心里，不如告诉信任的人你的感受。", a:"Instead of keeping your feelings inside, tell someone you trust how you feel.",
+ opts:["Instead of keeping your feelings inside, tell someone you trust how you feel.",
+       "Instead of keep your feelings inside, tell someone you trust how do you feel.",
+       "Instead of keeping your feelings inside, telling someone you trust how you feel.",
+       "Instead of to keep your feelings inside, tell someone you trust how you feel."],
+ tip:"Instead of 后接动名词；主句用祈使句；宾语从句用陈述语序。"},
+{t:"trans", zh:"他故意说了那些刻薄的话，但后来收回了。", a:"He said those mean words on purpose, but he took them back later.",
+ opts:["He said those mean words on purpose, but he took them back later.",
+       "He said those mean words by purpose, but he took back them later.",
+       "He said those mean words on purpose, but he took back them later.",
+       "He said those mean words on the purpose, but he taked them back later."],
+ tip:"on purpose 故意；代词作宾语要放中间：take them back。"}
+],
+4:[
+{t:"cloze", s:"The Mariana Trench lies about 11,000 metres ____ sea level.", a:"below", opts:["below","beside","behind","between"], tip:"below sea level 海平面以下，是固定说法。"},
+{t:"cloze", s:"Only a few kinds of animals can ____ at such a great depth.", a:"survive", opts:["survive","achieve","receive","believe"], tip:"survive 生存、存活；后接地点时不需要介词。"},
+{t:"cloze", s:"The ____ of the lake is over 1,600 metres — no one has ever reached the bottom.", a:"depth", opts:["depth","distance","degree","development"], tip:"depth 深度，由 deep 变来。"},
+{t:"cloze", s:"The Great Barrier Reef ____ thousands of kinds of fish and coral.", a:"includes", opts:["includes","invents","invites","increases"], tip:"include 包含、包括；主语第三人称单数用 includes。"},
+{t:"cloze", s:"It is extremely ____ to climb Qomolangma without proper training.", a:"risky", opts:["risky","rich","rapid","ready"], tip:"risky 有风险的，来自 risk。"},
+{t:"form", s:"Every ____ (measure) was checked twice by the team.", a:"measurement", base:"measure", tip:"every 后接单数名词，measure 的名词形式是 measurement 测量（结果）。"},
+{t:"form", s:"His ____ (curious) about the ocean led him to become a deep-sea diver.", a:"curiosity", base:"curious", tip:"His 后面接名词 curiosity。"},
+{t:"form", s:"The ____ (develop) of the small fishing town took more than twenty years.", a:"development", base:"develop", tip:"develop → development（发展）。"},
+{t:"form", s:"She climbed the last part of the cliff ____ (successful).", a:"successfully", base:"success", tip:"修饰动词 climbed 要用副词 successfully。"},
+{t:"form", s:"It was a ____ (nature) cave, not a man-made one.", a:"natural", base:"nature", tip:"修饰名词 cave 用形容词 natural。"},
+{t:"order", zh:"一点一点地，攀登者沿着峭壁把自己往上拉。", seq:["Bit by bit","the climber","pulled himself","up the cliff"]},
+{t:"order", zh:"没有人知道深海里有几种鱼。", seq:["No one","knows","how many kinds of fish","live in","the deep ocean"]},
+{t:"trans", zh:"这座山高 8,848 米，是世界上最高的山。", a:"The mountain is 8,848 metres high and it is the highest mountain in the world.",
+ opts:["The mountain is 8,848 metres high and it is the highest mountain in the world.",
+       "The mountain is 8,848 metres tall and it is the most high mountain in the world.",
+       "The mountain has 8,848 metres high and it is the highest mountain of the world.",
+       "The mountain is 8,848 metres high and it is highest mountain in world."],
+ tip:"表示高多少用 ... metres high；最高级前要加 the，in the world 不能省 the。"},
+{t:"trans", zh:"尽管条件很艰苦，探险者们还是成功地到达了山顶。", a:"Although the conditions were hard, the explorers successfully reached the top.",
+ opts:["Although the conditions were hard, the explorers successfully reached the top.",
+       "Although the conditions were hard, but the explorers successfully reached the top.",
+       "Although the conditions are hard, the explorers successful reached the top.",
+       "Though the conditions were hard, the explorers successfully arrived the top."],
+ tip:"although 不能与 but 连用；修饰动词用 successfully；reach 及物，arrive 要加 at。"}
+],
+5:[
+{t:"cloze", s:"The typhoon ____ the small village and left hundreds of people without homes.", a:"hit", opts:["hit","hid","held","hung"], tip:"hit 袭击、撞击，过去式和原形同形。"},
+{t:"cloze", s:"The government ____ people to stay away from the coast before the storm arrived.", a:"warned", opts:["warned","wondered","waved","waited"], tip:"warn sb to do sth 警告／提醒某人做某事。"},
+{t:"cloze", s:"We were having dinner ____ the earthquake hit the city.", a:"when", opts:["when","during","as soon as","since"], tip:"此处强调「正在做某事时突然发生」，用 when + 一般过去时；during 是介词，不能引导从句。"},
+{t:"cloze", s:"After the earthquake, volunteers ____ food and water to the people in need.", a:"supplied", opts:["supplied","supported","suggested","supposed"], tip:"supply sth to sb 向某人供应某物。"},
+{t:"cloze", s:"The rescue team worked through the night to ____ people from the floodwater.", a:"rescue", opts:["rescue","refuse","repeat","remain"], tip:"rescue sb from 把某人从……中救出。"},
+{t:"form", s:"All the ____ (prepare) for the typhoon were finished two days earlier.", a:"preparations", base:"prepare", tip:"make preparations for 为……作准备；were 提示这里用复数 preparations。"},
+{t:"form", s:"____ (sudden), the lights went out and the whole street was dark.", a:"Suddenly", base:"sudden", tip:"修饰整句用副词，句首大写。"},
+{t:"form", s:"The ____ (rain) season here lasts from June to September.", a:"rainy", base:"rain", tip:"修饰 season 用形容词 rainy 多雨的。"},
+{t:"form", s:"____ (unlucky), the storm destroyed the only bridge to the village.", a:"Unluckily", base:"unlucky", tip:"unlucky → unluckily，句首大写；也可用 Unfortunately。"},
+{t:"order", zh:"我们正在打牌，就在这时灯突然灭了。", seq:["We were","playing cards","when the lights","suddenly","went off"]},
+{t:"order", zh:"警报一响，所有人都跑出了大楼。", seq:["As soon as","the alarm","went off","everyone","ran out","of the building"]},
+{t:"trans", zh:"暴风雨来的时候，我们正在回家的路上。", a:"We were on our way home when the rainstorm came.",
+ opts:["We were on our way home when the rainstorm came.",
+       "We were on our way home while the rainstorm came.",
+       "We went on our way home when the rainstorm was coming.",
+       "We are on our way home when the rainstorm came."],
+ tip:"过去进行时表示当时正在做，when 后接一般过去时的短暂动作。"},
+{t:"trans", zh:"多亏了消防员及时救援，没有人在火灾中丧生。", a:"Thanks to the firefighters' timely rescue, no one was killed in the fire.",
+ opts:["Thanks to the firefighters' timely rescue, no one was killed in the fire.",
+       "Thank to the firefighters' timely rescue, no one was killed in the fire.",
+       "Thanks for the firefighters' timely rescue, no one killed in the fire.",
+       "Thanks to the firefighter's timely rescue, no one was kill in the fire."],
+ tip:"thanks to 归功于、多亏；firefighters' 复所有格；被动语态 was killed。"}
+]
+};
+
+const PASSAGE = {
+1:{title:"THE NIGHT I WENT ON STAGE", text:"Two years ago, I was {{1}} of speaking in front of people. Even reading my name aloud made my face turn red. My teacher gave me a {{2}}: join the school drama club. At first I wanted to give up, because I could not remember my lines. But my instructor kept {{3}} me and told me to give it a go. I practised every day, and slowly I began to get over my {{4}}. On the night of the show my hands were shaking, but I finished my part. That was a great {{5}} for me. Now I am still a {{6}} nervous, but I can manage my nerves before I walk on {{7}}.",
+ blanks:[{a:"scared",h:"s"},{a:"suggestion",h:"s"},{a:"pushing",h:"p"},{a:"fear",h:"f"},{a:"achievement",h:"a"},{a:"bit",h:"b"},{a:"stage",h:"s"}]},
+2:{title:"PAN ON FIRE", text:"Last Saturday my brother was {{1}} eggs when the pan caught fire. He panicked and wanted to throw water on it, but my mother stopped him. She turned off the gas, put a lid on the pan and waited until the flame died. Then she held his hand under cold water because his finger was {{2}}. My brother had been rather {{3}} before that day. Now he knows that water makes an oil fire {{4}}, and he never leaves the kitchen while he is cooking. We also bought a fire {{5}} and put it near the stove. From now on, everyone in my family knows how to keep {{6}} at home.",
+ blanks:[{a:"frying",h:"f"},{a:"burnt",h:"b"},{a:"careless",h:"c"},{a:"worse",h:"w"},{a:"extinguisher",h:"e"},{a:"safe",h:"s"}]},
+3:{title:"THE LETTER I NEVER SENT", text:"Last term I had a terrible fight with my best friend. I said some {{1}} words, and she stopped talking to me. For days I felt {{2}} and could not sleep. I knew it was my {{3}}, but I was too proud to say sorry. My mother advised me to put myself in her {{4}}. She must feel just as bad as you do, she said. So I wrote her a letter and {{5}} for what I had said. To my surprise, she told me she had been waiting for me to speak first. Now, when we argue, we try to {{6}} our anger and talk it over. We still argue from time to time, but we always {{7}} together in the end.",
+ blanks:[{a:"hurtful",h:"h"},{a:"lonely",h:"l"},{a:"fault",h:"f"},{a:"shoes",h:"s"},{a:"apologized",h:"a"},{a:"control",h:"c"},{a:"pull",h:"p"}]},
+4:{title:"A WONDER UNDER THE SEA", text:"The Great Barrier Reef is one of the natural {{1}} of the world. It is {{2}} off the coast of Australia and it {{3}} more than 2,900 reefs. Thousands of kinds of fish and coral live in the warm, shallow water, and the reef is so large that you can see it from space. Travellers come from all over the world to {{4}} and dive here. However, the water is getting warmer, and scientists are studying how the coral can {{5}}. The {{6}} of losing this wonder is growing every year. Protecting it is not simply a job for scientists — it is a job for everyone.",
+ blanks:[{a:"wonders",h:"w"},{a:"located",h:"l"},{a:"includes",h:"i"},{a:"snorkel",h:"s"},{a:"survive",h:"s"},{a:"risk",h:"r"}]},
+5:{title:"THE NIGHT THE LIGHTS WENT OUT", text:"Last July a terrible rainstorm {{1}} our town in the middle of the night. I was doing my homework when the {{2}} went off. Outside, the wind was so strong that our old tree fell across the road, and the whole {{3}} was in darkness for two days. Volunteers came to {{4}} the families whose houses were flooded. We were {{5}} that our house was on high ground. After the storm, we helped to clean the streets. It was hard work, but everyone {{6}} together, and we got through it.",
+ blanks:[{a:"hit",h:"h"},{a:"alarm",h:"a"},{a:"neighbourhood",h:"n"},{a:"rescue",h:"r"},{a:"lucky",h:"l"},{a:"pulled",h:"p"}]}
+};
+
+/* ============ 数据 ============ */
+const ALL=[];
+for(const u in UNITS){ UNITS[u].items.forEach(it=>ALL.push({en:it[0],cn:it[1],pos:it[2],lv:it[3],u:+u})); }
+const TOTAL=ALL.length;
+const BY_EN={}; ALL.forEach(x=>BY_EN[x.en]=x);
+const byUnit={}; ALL.forEach(x=>{(byUnit[x.u]=byUnit[x.u]||[]).push(x)});
+const SENT_TOTAL=Object.keys(SENT).reduce((n,u)=>n+SENT[u].length,0);
+const LVN={3:"核心",2:"大纲",1:"拓展"};
+const LVC={3:"n3",2:"n2",1:"n1"};
+const LVT={3:"高危目标",2:"常规目标",1:"外围情报"};
+
+/* ============ 状态 ============ */
+const KEY="wh_op_v1";
+function load(){
+  try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.v===1){ if(!Array.isArray(d.hist)) d.hist=[]; return d; } }catch(e){}
+  return {v:1,stat:{},type:{},stype:{},sect:{},sentDone:{},pass:{},plays:0,seen:{},hist:[]};
+}
+let S=load();
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+function seen(en){ return !!(S.seen&&S.seen[en]); }
+function st(en){ if(!S.stat[en]) S.stat[en]={r:0,w:0,s:0}; return S.stat[en]; }
+function mastered(en){ const o=S.stat[en]; return !!o&&o.s>=2; }
+function sectPct(u){
+  const core=byUnit[u].filter(x=>x.lv===3);
+  const ok=core.filter(x=>mastered(x.en)).length;
+  return {done:ok,total:core.length,pct:core.length?Math.round(ok/core.length*100):0};
+}
+function unlocked(u){ return u===1 || !!(S.sect[u-1]&&S.sect[u-1].cleared); }
+function totalMastered(){ return ALL.filter(x=>mastered(x.en)).length; }
+function overallAcc(){
+  let r=0,t=0;
+  for(const k in S.type){ r+=S.type[k][0]; t+=S.type[k][1]; }
+  for(const k in S.stype){ r+=S.stype[k][0]; t+=S.stype[k][1]; }
+  return t?Math.round(r/t*100):0;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ============ 音效 ============ */
+let AC=null;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } return AC; }
+function tone(f,dur,type,gain,f2){
+  const c=ac(); if(!c) return;
+  try{
+    const o=c.createOscillator(), g=c.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(f,c.currentTime);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur);
+    g.gain.setValueAtTime(gain||.06,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur);
+  }catch(e){}
+}
+function noise(dur,gain,filt){
+  const c=ac(); if(!c) return;
+  try{
+    const len=Math.floor(c.sampleRate*dur), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=filt||1200; bp.Q.value=.8;
+    const g=c.createGain(); g.gain.value=gain||.09;
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start();
+  }catch(e){}
+}
+const SFX={
+  hit(){ noise(.12,.10,2600); tone(1320,.07,"square",.035,880); setTimeout(()=>tone(1760,.09,"sine",.03),45); },
+  miss(){ noise(.22,.10,320); tone(160,.26,"sawtooth",.05,90); },
+  tap(){ tone(760,.03,"sine",.018); },
+  scan(){ noise(.35,.05,900); },
+  clear(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2,"triangle",.05),i*95)); }
+};
+let VOICE=("speechSynthesis" in window);
+function speak(t){
+  if(!VOICE) return;
+  try{ window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,""));
+    u.lang="en-GB"; u.rate=.85; speechSynthesis.speak(u);
+  }catch(e){}
 }
 
-function addRecord(item){
-  state.records.unshift(item);
-  saveRecords();
-}
-
-function render(){
-  const app = document.getElementById("app");
-  if(state.screen === "home"){
-    app.innerHTML = `
-      <div class="card">
-        <h1>特战词汇特训</h1>
-        <p style="text-align:center;opacity:0.7;margin:10px 0">导入词库开始自测</p>
-        <textarea id="libInput" placeholder="一行一个，格式：英文 中文" rows="8"></textarea>
-        <button onclick="startTrain()">开始训练</button>
-        <button class="secondary" onclick="goRecords()">我的记录</button>
-      </div>
-    `;
-  }else if(state.screen === "records"){
-    const totalTrain = state.records.length;
-    const avgRate = totalTrain ? (state.records.reduce((s,r)=>s+r.rate,0)/totalTrain).toFixed(1) : 0;
-    const best = state.records.reduce((m,r)=>Math.max(m,r.rate),0);
-    app.innerHTML = `
-      <div class="card">
-        <h2>我的记录</h2>
-        <div class="grid-stats">
-          <div class="stat-box"><div>训练次数</div><div style="font-size:22px">${totalTrain}</div></div>
-          <div class="stat-box"><div>平均命中率</div><div style="font-size:22px">${avgRate}%</div></div>
-          <div class="stat-box"><div>最高命中率</div><div style="font-size:22px">${best}%</div></div>
-          <div class="stat-box"><div>累计错词场次</div><div style="font-size:22px">${state.records.filter(r=>r.wrongCount>0).length}</div></div>
-        </div>
-        <button class="secondary" onclick="goHome()">返回</button>
-      </div>
-      ${state.records.map(r=>`
-        <div class="card">
-          <div class="stat-row"><span>${r.name}</span><span>${r.time}</span></div>
-          <div class="stat-row"><span>命中 ${r.ok}/${r.total}</span><span>命中率 ${r.rate}%</span></div>
-          <div style="margin-top:8px">${r.wrongWords.map(w=>`<span class="tag">${w}</span>`).join("")}</div>
-        </div>
-      `).join("")}
-    `;
-  }else if(state.screen === "quiz"){
-    const q = state.current;
-    if(!q){
-      finishSession();
-      return;
+/* ============ 粒子 ============ */
+const RAF=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):function(f){setTimeout(function(){f(Date.now());},33);};
+const FX=(function(){
+  const cv=document.getElementById("fx"), cx=cv.getContext("2d");
+  let W=0,H=0,parts=[],flash=null,running=false,DPR=Math.min(2,window.devicePixelRatio||1);
+  function resize(){
+    W=cv.width=Math.floor(innerWidth*DPR); H=cv.height=Math.floor(innerHeight*DPR);
+    cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+  }
+  addEventListener("resize",resize); resize();
+  function loop(){
+    cx.clearRect(0,0,W,H);
+    if(flash){
+      cx.fillStyle=flash.c; cx.globalAlpha=Math.max(0,flash.a); cx.fillRect(0,0,W,H);
+      cx.globalAlpha=1; flash.a-=flash.k; if(flash.a<=0) flash=null;
     }
-    app.innerHTML = `
-      <div class="card">
-        <h3>${state.sessionName}</h3>
-        <div style="font-size:24px;margin:16px 0;text-align:center">${q.question}</div>
-        <input id="ansInput" placeholder="输入答案" autofocus>
-        <button onclick="checkAnswer()">提交</button>
-        <button class="secondary" onclick="skipOne()">跳过</button>
-      </div>
-    `;
-  }else if(state.screen === "result"){
-    app.innerHTML = `
-      <div class="card">
-        <h2>训练完成</h2>
-        <div class="stat-row"><span>总题数</span><span>${state.total}</span></div>
-        <div class="stat-row"><span>答对</span><span>${state.score}</span></div>
-        <div class="stat-row"><span>命中率</span><span>${state.total?((state.score/state.total)*100).toFixed(1):0}%</span></div>
-        <div style="margin-top:10px">${state.wrong.length?`<p>错词：</p>${state.wrong.map(w=>`<span class="tag">${w}</span>`).join("")}`:"<p>全部正确！</p>"}</div>
-        <button onclick="goHome()">返回首页</button>
-      </div>
-    `;
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i];
+      p.x+=p.vx*DPR; p.y+=p.vy*DPR; p.vy+=.3*DPR; p.vx*=.985; p.life--;
+      if(p.life<=0){ parts.splice(i,1); continue; }
+      const a=p.life/p.max;
+      cx.globalAlpha=a; cx.fillStyle=p.c;
+      cx.beginPath(); cx.arc(p.x,p.y,p.r*DPR*a,0,7); cx.fill();
+    }
+    cx.globalAlpha=1;
+    if(parts.length||flash) RAF(loop); else running=false;
   }
+  function run(){ if(!running){ running=true; RAF(loop); } }
+  return {
+    burst(x,y,color,n,spd){
+      n=n||16; spd=spd||7;
+      for(let i=0;i<n;i++){
+        const a=Math.random()*Math.PI*2, s=(Math.random()*.8+.35)*spd;
+        parts.push({x:x*DPR,y:y*DPR,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,
+          r:Math.random()*2.4+1.1,c:color,life:28+Math.random()*22,max:50});
+      }
+      run();
+    },
+    flash(color,alpha,decay){ flash={c:color,a:alpha,k:decay||.02}; run(); }
+  };
+})();
+
+function shake(){
+  const a=document.getElementById("app");
+  a.classList.remove("shake"); void a.offsetWidth; a.classList.add("shake");
+  setTimeout(()=>a.classList.remove("shake"),200);
+}
+function hitFX(x,y){
+  try{ FX.burst(x,y,"#2fd6c0",20,8); FX.burst(x,y,"#bff7ef",10,5);
+  FX.flash("rgba(47,214,192,.15)",.5,.028);
+  const d=document.createElement("div"); d.className="hitflash"; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),420); }catch(e){}
+  shake(); SFX.hit();
+}
+function missFX(){
+  try{ FX.flash("rgba(255,60,40,.13)",.6,.03);
+  const d=document.createElement("div"); d.className="missfx"; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),560); }catch(e){}
+  shake(); SFX.miss();
+}
+function sweep(){
+  const d=document.createElement("div"); d.className="scanline"; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),460);
+}
+function centerOf(el){
+  const r=(el||document.body).getBoundingClientRect();
+  return [r.left+r.width/2, r.top+r.height*0.45];
 }
 
-function goHome(){ state.screen="home"; render(); }
-function goRecords(){ state.screen="records"; render(); }
+/* ============ 视图 ============ */
+let VIEW="boot", CUR=1, Q=null, RES=null, RW=[], ORD=null, PASS=null;
 
-function startTrain(){
-  const raw = document.getElementById("libInput").value.trim();
-  if(!raw){alert("粘贴词库");return}
-  state.vocab = raw.split("\n").map(line=>{
-    const [en,zh] = line.split(/\s+/);
-    return {en,zh}
-  }).filter(x=>x.en && x.zh);
-  state.pool = [...state.vocab];
-  state.score = 0;
-  state.total = 0;
-  state.wrong = [];
-  state.sessionStart = new Date();
-  state.sessionName = "词汇自测";
-  pickNext();
-  state.screen = "quiz";
-  render();
+/* ============ 学员档案 / 战绩码 / 连队汇总 ============ */
+const TKEY="WHITEOUT8B";
+let TK_OK=false, RECS=[], TMSG="", TK_PASS="";
+
+/* ============ 可选云端（填入自己的 Supabase 即启用，留空则纯离线） ============ */
+const CLOUD={
+  url:"",                 // 例如 https://abcd1234.supabase.co
+  key:"",                 // 项目里的 anon / publishable key
+  table:"student_records",
+  rpc:"admin_fetch_records"
+};
+let CD_STATE="";          // 云端状态提示
+function cloudOn(){ return !!(CLOUD.url && CLOUD.key); }
+function cbase(){ return CLOUD.url.replace(/\/+$/,""); }
+function chead(extra){
+  const h={"apikey":CLOUD.key,"Authorization":"Bearer "+CLOUD.key};
+  if(extra) Object.assign(h,extra);
+  return h;
 }
-
-function pickNext(){
-  if(state.pool.length === 0){ state.current = null; return }
-  const idx = Math.floor(Math.random()*state.pool.length);
-  state.current = state.pool.splice(idx,1)[0];
+async function cloudPush(rec){
+  if(!cloudOn()) return null;
+  try{
+    const r=await fetch(cbase()+"/rest/v1/"+CLOUD.table,{
+      method:"POST",
+      headers:chead({"Content-Type":"application/json","Prefer":"return=minimal"}),
+      body:JSON.stringify({
+        student_code:rec.n, class_code:rec.k,
+        acc:rec.a, mastered:rec.m,
+        progress:rec.u||[], weak_words:rec.w||[]
+      })
+    });
+    return r.ok?true:("HTTP "+r.status);
+  }catch(e){ return "NET"; }
 }
-
-function checkAnswer(){
-  const input = document.getElementById("ansInput").value.trim();
-  const q = state.current;
-  state.total++;
-  if(input === q.zh || input === q.en){
-    state.score++;
-  }else{
-    state.wrong.push(q.en + " / " + q.zh);
-  }
-  pickNext();
-  render();
-}
-
-function skipOne(){
-  state.total++;
-  state.wrong.push(state.current.en + " / " + state.current.zh);
-  pickNext();
-  render();
-}
-
-function finishSession(){
-  const end = new Date();
-  const rate = state.total ? ((state.score / state.total) * 100).toFixed(1) : 0;
-  addRecord({
-    name: state.sessionName,
-    time: end.toLocaleString(),
-    ok: state.score,
-    total: state.total,
-    rate: Number(rate),
-    wrongCount: state.wrong.length,
-    wrongWords: state.wrong
+async function cloudPull(pass){
+  if(!cloudOn()) return null;
+  const r=await fetch(cbase()+"/rest/v1/rpc/"+CLOUD.rpc,{
+    method:"POST",
+    headers:chead({"Content-Type":"application/json"}),
+    body:JSON.stringify({pass:pass})
   });
-  state.screen = "result";
-  render();
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const rows=await r.json();
+  return (rows||[]).map(x=>({
+    n:x.student_code, k:x.class_code,
+    a:+x.acc||0, m:+x.mastered||0,
+    u:x.progress||[0,0,0,0,0],
+    w:x.weak_words||[],
+    t:x.created_at?new Date(x.created_at).getTime():Date.now()
+  }));
 }
+
+function b64e(str){
+  try{ return btoa(unescape(encodeURIComponent(str))).replace(/=+$/,"").replace(/\+/g,"-").replace(/\//g,"_"); }
+  catch(e){ return ""; }
+}
+function b64d(str){
+  str=str.replace(/-/g,"+").replace(/_/g,"/"); while(str.length%4) str+="=";
+  return decodeURIComponent(escape(atob(str)));
+}
+function myName(){ return (S.user&&S.user.n)||""; }
+function myKey(){ return (S.user&&S.user.k)||""; }
+function wrongList(limit){
+  const arr=ALL.filter(x=>{ const o=S.stat[x.en]; return o&&o.w>0&&!mastered(x.en); });
+  arr.sort((a,b)=>S.stat[b.en].w-S.stat[a.en].w);
+  return arr.slice(0,limit||24).map(x=>x.en);
+}
+function buildRecord(){
+  const d={
+    v:1, n:myName()||"未署名", k:myKey()||"-",
+    a:overallAcc(), m:totalMastered(),
+    u:[1,2,3,4,5].map(u=>sectPct(u).pct),
+    s:[1,2,3,4,5].map(u=>(S.sect[u]&&S.sect[u].cleared)?1:0),
+    w:wrongList(24).map(en=>ALL.findIndex(x=>x.en===en)).filter(i=>i>=0), t:Date.now()
+  };
+  return "WO1-"+b64e(JSON.stringify(d));
+}
+function parseRecord(raw){
+  const code=String(raw).trim();
+  if(code.indexOf("WO1-")!==0) return null;
+  try{
+    const d=JSON.parse(b64d(code.slice(4)));
+    if(!d||typeof d!=="object"||!d.n) return null;
+    if(!Array.isArray(d.u)) d.u=[0,0,0,0,0];
+    if(!Array.isArray(d.w)) d.w=[];
+    d.w=d.w.map(x=>typeof x==="number"?(ALL[x]?ALL[x].en:""):x).filter(Boolean);
+    return d;
+  }catch(e){ return null; }
+}
+function fmtTime(t){
+  try{ const d=new Date(t||Date.now());
+    const p=n=>String(n).padStart(2,"0");
+    return (d.getMonth()+1)+"/"+d.getDate()+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }catch(e){ return "--"; }
+}
+function vLogin(){
+  return `<div class="boot">
+    <div class="opid">OPERATIVE REGISTRATION</div>
+    <div class="big" style="font-size:44px;letter-spacing:.06em">报到</div>
+    <div class="sub">输入教官给的邀请码，给自己取一个代号</div>
+    <div style="width:100%;max-width:420px;margin-top:22px">
+      <div class="kicker">CALLSIGN / 代号</div>
+      <input class="fld" id="uname" maxlength="12" placeholder="例如：夜鹰-07" autocomplete="off"/>
+      <div class="kicker" style="margin-top:16px">INVITE CODE / 邀请码</div>
+      <input class="fld" id="ukey" maxlength="16" placeholder="向教官索取" autocomplete="off"/>
+      <button class="btn pri" style="width:100%;margin-top:20px" data-act="enlist">确认报到</button>
+      <div class="small muted" style="margin-top:14px;line-height:1.8">
+        代号会出现在你的战绩码里，教官凭它统计成绩；请与教官登记的一致。
+      </div>
+    </div>
+    <button class="btn ghost" style="margin-top:26px;font-size:12px" data-act="teacher">教官终端</button>
+  </div>`;
+}
+
+function vCode(){
+  const code=buildRecord();
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">AFTER ACTION · TRANSMIT</div><h2>上交战绩码</h2>
+      <p>把下面这一整行发给教官，他那边一粘贴就能汇总</p></div>
+    <button class="hbtn" data-act="map">返回</button>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="margin-bottom:10px">OPERATIVE ${esc(myName()||"未署名")} · ${esc(myKey()||"-")}</div>
+    <div class="codebox" id="codebox">${esc(code)}</div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" style="flex:1" data-act="copycode">复制战绩码</button>
+      ${cloudOn()?`<button class="btn ghost" style="flex:1" data-act="cloudpush">直接上传云端</button>`:""}
+    </div>
+    ${CD_STATE?`<div class="small" style="margin-top:10px;color:${/失败|拒绝|不通|未配置/.test(CD_STATE)?"#ffb648":"#2fd6c0"}">${esc(CD_STATE)}</div>`:""}
+    <div class="small muted" style="margin-top:12px;line-height:1.9">
+      战绩码包含：总命中率、已清除词条、五战区进度、最薄弱的 ${wrongList(24).length} 个词。不含任何隐私信息。
+    </div>
+  </div>`;
+}
+
+function vSquad(){
+  if(!TK_OK){
+    return `<div class="boot">
+      <div class="opid">INSTRUCTOR TERMINAL</div>
+      <div class="big" style="font-size:40px">教官终端</div>
+      <div class="sub">汇总全连战绩，定位集体薄弱点</div>
+      <div style="width:100%;max-width:420px;margin-top:22px">
+        <div class="kicker">PASSCODE</div>
+        <input class="fld" id="tkey" type="password" placeholder="终端口令" autocomplete="off"/>
+        <button class="btn pri" style="width:100%;margin-top:18px" data-act="tlogin">接入</button>
+        ${TMSG?`<div class="warn small" style="margin-top:12px">${TMSG}</div>`:""}
+      </div>
+      <button class="btn ghost" style="margin-top:24px;font-size:12px" data-act="boot">返回</button>
+    </div>`;
+  }
+  const n=RECS.length;
+  const avg=n?Math.round(RECS.reduce((a,r)=>a+(+r.a||0),0)/n):0;
+  const avgM=n?Math.round(RECS.reduce((a,r)=>a+(+r.m||0),0)/n):0;
+  const cnt={};
+  RECS.forEach(r=>(r.w||[]).forEach(en=>{ cnt[en]=(cnt[en]||0)+1; }));
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,12);
+  const rows=RECS.map((r,i)=>`<tr>
+      <td><b>${esc(r.n)}</b><div class="muted" style="font-size:11px">${esc(r.k||"-")}</div></td>
+      <td><b style="color:${(+r.a||0)>=85?"#2fd6c0":(+r.a||0)>=70?"#ffb648":"#ff5340"}">${r.a||0}%</b></td>
+      <td>${r.m||0}</td>
+      <td>${(r.u||[]).map((p,idx)=>`<span class="pill">U${idx+1} ${p}%</span>`).join("")}</td>
+      <td style="font-size:11px">${(r.w||[]).slice(0,5).map(x=>esc(x)).join(" · ")||"—"}</td>
+      <td class="muted" style="font-size:11px;white-space:nowrap">${fmtTime(r.t)}</td>
+    </tr>`).join("");
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">SQUAD ROSTER</div><h2>连队战绩</h2>
+      <p>${n?`已收录 ${n} 名学员`:"还没有人上传战绩码"}</p></div>
+    <button class="hbtn" data-act="boot">退出</button>
+  </div>
+  <div class="statgrid">
+    <div><b>${n}</b><span>学员数</span></div>
+    <div><b style="color:#2fd6c0">${avg}%</b><span>平均命中率</span></div>
+    <div><b style="color:#ffb648">${avgM}</b><span>人均清除词条</span></div>
+    <div><b style="color:#ff5340">${top.length?cnt[top[0]]:0}</b><span>最热错词次数</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="kicker" style="margin-bottom:8px">PASTE CODES / 粘贴战绩码（可多行）</div>
+    <textarea class="fld" id="raw" placeholder="每行一条 WO1-... 战绩码"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn pri" style="flex:1" data-act="parse">解析并汇总</button>
+      ${cloudOn()?`<button class="btn ghost" data-act="cloudsync">从云端同步</button>`:""}
+      <button class="btn ghost" data-act="clearlist">清空列表</button>
+    </div>
+    ${TMSG?`<div class="warn small" style="margin-top:10px">${TMSG}</div>`:""}
+  </div>
+  ${n?`<div class="panel" style="margin-top:14px;overflow-x:auto">
+    <div class="kicker" style="margin-bottom:4px">ROSTER</div>
+    <table class="sq"><thead><tr><th>代号</th><th>命中率</th><th>清除</th><th>五区进度</th><th>薄弱词</th><th>时间</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" style="flex:1" data-act="csv">导出 CSV（可直接导入飞书多维表格）</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="kicker" style="margin-bottom:10px">CLASS WEAK POINTS / 全班共性薄弱词</div>
+    ${top.length?top.map(en=>{
+      const it=ALL.find(x=>x.en===en)||{cn:""};
+      return `<div class="dr"><div class="n"><span>${esc(en)}</span></div>
+        <div class="g"><i style="width:${Math.round(cnt[en]/n*100)}%;background:#ff5340"></i></div>
+        <div class="v">${cnt[en]}人</div></div>
+        <div class="muted" style="font-size:11px;margin:-4px 0 10px">${esc(it.cn)}</div>`;
+    }).join(""):`<div class="muted small">暂无数据</div>`}
+  </div>`:""}`;
+}
+
+function squadCSV(){
+  const head=["代号","邀请码","总命中率(%)","已清除词条","U1%","U2%","U3%","U4%","U5%","薄弱词","上传时间"];
+  const lines=[head.join(",")];
+  RECS.forEach(r=>{
+    const row=[r.n,r.k||"",r.a||0,r.m||0].concat([0,1,2,3,4].map(i=>(r.u||[])[i]||0));
+    row.push((r.w||[]).join(" / "), fmtTime(r.t));
+    lines.push(row.map(v=>{
+      const s=String(v==null?"":v);
+      return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+    }).join(","));
+  });
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="whiteout-squad-"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function render(noScroll){
+  let h="";
+  if(VIEW==="boot") h=vBoot();
+  else if(VIEW==="login") h=vLogin();
+  else if(VIEW==="code") h=vCode();
+  else if(VIEW==="squad") h=vSquad();
+  else if(VIEW==="map") h=vMap();
+  else if(VIEW==="prep") h=vPrep();
+  else if(VIEW==="quiz") h=vQuiz();
+  else if(VIEW==="passage") h=vPassage();
+  else if(VIEW==="result") h=vResult();
+  else if(VIEW==="recs") h=vRecs();
+  else if(VIEW==="intel") h=vIntel();
+  else h=vReport();
+  document.getElementById("app").innerHTML=h;
+  if(!noScroll) window.scrollTo({top:0,behavior:"instant"});
+}
+
+function hud(){
+  const m=totalMastered(), acc=overallAcc();
+  const cnt=Object.keys(S.sect).filter(k=>S.sect[k].cleared).length;
+  return `<header class="hud">
+    <div class="mark" data-act="boot" style="cursor:pointer"><i></i><span>WHITEOUT</span></div>
+    <div class="sp"></div>
+    <div class="hstat">
+      <span>SECTOR <b>${cnt}/5</b></span>
+      <span>MASTER <b class="g">${m}/${TOTAL}</b></span>
+      <span>ACC <b class="a">${acc?acc+"%":"--"}</b></span>
+    </div>
+    <button class="hbtn" data-act="intel">敌情</button>
+    ${VIEW!=="recs"?`<button class="hbtn" data-act="recs">记录</button>`:""}
+    ${VIEW!=="map"?`<button class="hbtn" data-act="map">战区</button>`:""}
+  </header>`;
+}
+
+function vBoot(){
+  const started=S.plays>0;
+  return `<div class="boot">
+    <div class="opid">OPERATION WHITEOUT · 8B · UNIT 1—5</div>
+    <div class="big">WHITEOUT</div>
+    <div class="sub">八下 Unit 1–5 · ${TOTAL} 词条 · ${SENT_TOTAL} 句实战 · 5 篇情报文本</div>
+    <div class="radar"></div>
+    <div class="grid3">
+      <div><b>${TOTAL}</b><span>词条总数</span></div>
+      <div><b style="color:#2fd6c0">${totalMastered()}</b><span>已清除</span></div>
+      <div><b style="color:#ffb648">${overallAcc()?overallAcc()+"%":"--"}</b><span>命中率</span></div>
+    </div>
+    <button class="btn pri" style="min-width:260px" data-act="map">${started?"继续任务":"开始任务"}</button>
+    <div class="small muted" style="margin-top:16px;max-width:540px;line-height:1.95">
+      每战区三阶段：情报预扫 → 战区攻坚 → 残余清缴。<br/>
+      核心词（高危目标）连续两次命中才算清除，短文正确率 ≥70% 才算肃清。
+    </div>
+    <div class="row" style="margin-top:22px;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button class="btn ghost" style="font-size:12px" data-act="recs">我的记录</button>
+      <button class="btn ghost" style="font-size:12px" data-act="code">上交战绩码</button>
+      <button class="btn ghost" style="font-size:12px" data-act="relogin">${myName()?"更换代号":"先报到"}</button>
+      <button class="btn ghost" style="font-size:12px" data-act="teacher">教官终端</button>
+    </div>
+    ${myName()?`<div class="small muted" style="margin-top:12px">当前干员 <b style="color:#2fd6c0">${esc(myName())}</b> · 邀请码 ${esc(myKey()||"-")}</div>`:""}
+  </div>`;
+}
+
+function vMap(){
+  let rows="";
+  for(let u=1;u<=5;u++){
+    const sp=sectPct(u), lk=!unlocked(u), cl=S.sect[u]&&S.sect[u].cleared;
+    const sd=S.sentDone[u], pd=S.pass[u];
+    rows+=`<div class="stage ${lk?"locked":""} ${cl?"clear":""}" style="animation-delay:${(u-1)*.05}s">
+      <div class="top">
+        <div class="no mono">${String(u).padStart(2,"0")}</div>
+        <div class="body">
+          <div class="t1"><b>${UNITS[u].title}</b><em>${UNITS[u].cn}</em></div>
+          <div class="bar"><i style="width:${sp.pct}%"></i></div>
+          <div class="meta">核心清除 ${sp.done}/${sp.total}${sd?" · 句子 "+sd.acc+"%":""}${pd?" · 文本 "+Math.round(pd.r/pd.t*100)+"%":""}${lk?" · 未解锁":""}</div>
+        </div>
+        ${lk?`<div class="go" style="opacity:.5;cursor:default">LOCKED</div>`:`<button class="go" data-act="prep" data-u="${u}">${cl?"复查":"进入"}</button>`}
+      </div>
+      <div class="modes">
+        <button class="mb" data-act="prep" data-u="${u}">情报预扫 <small>${byUnit[u].length}</small></button>
+        <button class="mb" data-act="combat" data-u="${u}">战区攻坚 <small>${SENT[u].length}句</small></button>
+        <button class="mb" data-act="passage" data-u="${u}">情报文本 <small>${PASSAGE[u].blanks.length}空</small></button>
+      </div>
+    </div>`;
+  }
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">TACTICAL OVERVIEW</div><h2>战区总览</h2>
+      <p>共 ${TOTAL} 词条 · ${SENT_TOTAL} 句实战 · 5 篇文本</p></div>
+    <button class="hbtn" data-act="final">全域围剿</button>
+  </div>
+  ${rows}
+  <div class="row" style="margin-top:16px">
+    <button class="btn ghost" style="flex:1" data-act="intel">敌情清单</button>
+    <button class="btn ghost" style="flex:1" data-act="report">战后复盘</button>
+    <button class="btn ghost" style="flex:1" data-act="recs">我的记录</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" style="flex:1;font-size:12px" data-act="code">上交战绩码</button>
+    <button class="btn ghost" style="flex:1;font-size:12px" data-act="teacher">教官终端</button>
+  </div>`;
+}
+
+function vPrep(){
+  const list=byUnit[CUR];
+  const cards=list.map(x=>`
+    <div class="ic lv${x.lv}" data-act="flip" data-en="${esc(x.en)}">
+      <b>${esc(x.en)}<span class="pos">${x.pos}</span></b>
+      <div class="cn">${esc(x.cn)}</div><span class="tag"></span>
+    </div>`).join("");
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">SECTOR ${String(CUR).padStart(2,"0")} / INTEL SCAN</div>
+      <h2 style="margin-top:2px">${UNITS[CUR].title}</h2>
+      <p>${list.length} 条情报 · 点击展开释义 · 攻坚时核心全考</p></div>
+    <button class="hbtn" data-act="map">返回</button>
+  </div>
+  <div class="legend">
+    <span><i class="a"></i>核心 · 高危目标</span>
+    <span><i class="b"></i>大纲 · 常规目标</span>
+    <span><i class="c"></i>拓展 · 外围情报</span>
+  </div>
+  <div class="intel-grid">${cards}</div>
+  <div class="row" style="margin-top:6px">
+    <button class="btn ghost" data-act="flipall">全部展开</button>
+    <button class="btn pri" style="flex:1" data-act="combat" data-u="${CUR}">进入战区攻坚</button>
+  </div>`;
+}
+
+function pickWordQueue(u){
+  const list=byUnit[u];
+  const focus=list.filter(x=>seen(x.en)&&!mastered(x.en));   // 复习时点开过且未巩固 = 必考
+  const rest=list.filter(x=>!seen(x.en)||mastered(x.en));
+  const core=rest.filter(x=>x.lv===3);
+  const mid=rest.filter(x=>x.lv===2), ext=rest.filter(x=>x.lv===1);
+  const midPick=shuffle(mid.slice()).slice(0,Math.ceil(mid.length*0.55));
+  const extPick=shuffle(ext.slice()).slice(0,Math.ceil(ext.length*0.35));
+  // 不确定的词排在队列前中段，避免拖到最后才考
+  const focusQ=shuffle(focus.slice());
+  const body=shuffle(core.concat(midPick,extPick));
+  const q=body.slice();
+  focusQ.forEach((w,i)=>q.splice(Math.min(q.length, 2+i*3), 0, w));
+  return q;
+}
+/* 语义等价组：只在“看中选英”里互相排除，避免出现两个正确答案 */
+const CLASH=[
+ ["once in a while","from time to time"],
+ ["fear","scared of","scared"],
+ ["catch fire","on fire"],
+ ["though","even though"],
+ ["as well","too"],
+ ["lastly","finally"],
+ ["rescue","save"],
+ ["supply","provide"],
+ ["test","check"],
+ ["reduce","reduce by half"],
+ ["hit","beat"],
+ ["instructor","coach"],
+ ["stress","pressure"],
+ ["injury","harm"],
+ ["ache","pain"],
+ ["suffer","suffer from"],
+ ["lie","lie down"],
+ ["safety","security"],
+ ["suggestion","advise"],
+ ["unfortunately","unluckily"],
+ ["outing","go on an outing"],
+ ["plenty","plenty of"],
+ ["bit","a bit"],
+ ["proud","proud of"],
+ ["preparation","make preparations"]
+];
+const CLASH_MAP={};
+CLASH.forEach(g=>g.forEach(a=>{ CLASH_MAP[a]=CLASH_MAP[a]||new Set(); g.forEach(b=>{ if(b!==a) CLASH_MAP[a].add(b); }); }));
+
+function coreCn(cn){
+  return String(cn).split("；")[0].replace(/（[^）]*）/g,"").replace(/[…\.。]/g,"").trim();
+}
+function makeOpts(item,field){
+  const ans=item[field], ac=coreCn(item.cn), seen=new Set([ans]), pool=[];
+  ALL.forEach(x=>{
+    const v=x[field];
+    if(x.en===item.en||seen.has(v)||v.length>26) return;
+    if(field==="cn"){
+      const bc=coreCn(v);
+      if(!bc||bc===ac||bc.indexOf(ac)>=0||ac.indexOf(bc)>=0) return;
+    }
+    if(field==="en"&&CLASH_MAP[item.en]&&CLASH_MAP[item.en].has(v)) return;
+    seen.add(v); pool.push({v,pos:x.pos});
+  });
+  const head=p=>p.pos.split("/")[0].replace(".","");
+  const mine=head(item);
+  const rank=p=>{
+    const h=head(p);
+    if(h===mine) return 0;
+    if(p.pos.includes(mine)||item.pos.includes(h)) return 1;
+    if(p.pos.indexOf("phr")>=0||item.pos.indexOf("phr")>=0) return 3;
+    return 2;
+  };
+  pool.sort((a,b)=> (rank(a)-rank(b)) || (Math.abs(a.v.length-ans.length)-Math.abs(b.v.length-ans.length)) );
+  const picks=pool.slice(0,12);
+  shuffle(picks);
+  const opts=[{v:ans,pos:item.pos}].concat(picks.slice(0,3).map(p=>({v:p.v,pos:p.pos})));
+  shuffle(opts);
+  return {opts,ans};
+}
+function pickType(item,last){
+  const canSpell = item.lv===3 && /^[a-zA-Z]+$/.test(item.en) && item.en.length>=4;
+  const canAudio = VOICE && /[a-zA-Z]/.test(item.en) && item.lv>=2;
+  let pool=["en2cn","cn2en"];
+  if(item.lv===1) pool=["en2cn"];
+  if(canSpell) pool.push("spell");
+  if(canAudio) pool.push("audio");
+  if(seen(item.en)){
+    // 不确定的词：拉高拼写/回忆/听音权重，减少纯认读
+    pool=pool.concat(["cn2en","cn2en"]);
+    if(canSpell) pool.push("spell","spell","spell");
+    if(canAudio) pool.push("audio","audio");
+    pool=pool.filter(t=>t!=="en2cn");
+    if(!pool.length) pool=["cn2en"];
+  }
+  let t,g=0;
+  do{ t=pool[Math.floor(Math.random()*pool.length)]; g++; }while(t===last&&g<6);
+  return t;
+}
+function startCombat(u){
+  const list=shuffle(pickWordQueue(u).concat(SENT[u].slice()));
+  Q={kind:"combat",unit:u,title:"SECTOR "+String(u).padStart(2,"0")+" · 战区攻坚",
+     queue:list,total:list.length,right:0,wrong:[],done:0,combo:0,maxCombo:0,
+     retry:{},lastType:null,t0:Date.now(),cur:null,type:null,opts:[],ans:"",answered:false};
+  nextQ();
+}
+function startDrill(){
+  const weak=ALL.filter(x=>{const o=S.stat[x.en];return o&&o.w>0&&!mastered(x.en);});
+  if(!weak.length){ alert("已经没有残留目标。"); return; }
+  const list=shuffle(weak.slice()).slice(0,24);
+  Q={kind:"drill",unit:0,title:"残余清剿 · 核心优先",queue:list,total:list.length,right:0,wrong:[],done:0,
+     combo:0,maxCombo:0,retry:{},lastType:null,t0:Date.now(),cur:null,type:null,opts:[],ans:"",answered:false};
+  VIEW="quiz"; nextQ();
+}
+function startFinal(){
+  const weak=ALL.filter(x=>{const o=S.stat[x.en];return o&&o.w>0;});
+  const pool=shuffle(weak.length>=25?weak.slice():ALL.slice()).slice(0,25);
+  const sents=shuffle(SENT[1].concat(SENT[2],SENT[3],SENT[4],SENT[5])).slice(0,8);
+  const list=shuffle(pool.concat(sents));
+  Q={kind:"final",unit:0,title:"全域围剿 · 最终任务",queue:list,total:list.length,right:0,wrong:[],done:0,
+     combo:0,maxCombo:0,retry:{},lastType:null,t0:Date.now(),cur:null,type:null,opts:[],ans:"",answered:false};
+  VIEW="quiz"; nextQ();
+}
+
+function nextQ(){
+  if(!Q.queue.length){ finish(); return; }
+  const it=Q.queue.shift();
+  Q.cur=it; Q.answered=false;
+  if(!it.t){
+    Q.type=pickType(it,Q.lastType); Q.lastType=Q.type;
+    if(Q.type==="en2cn"||Q.type==="audio"){ const o=makeOpts(it,"cn"); Q.opts=o.opts; Q.ans=o.ans; }
+    else if(Q.type==="cn2en"){ const o=makeOpts(it,"en"); Q.opts=o.opts; Q.ans=o.ans; }
+    else { Q.opts=[]; Q.ans=it.en; }
+  }else{
+    Q.type=it.t;
+    if(it.t==="cloze"){ Q.opts=shuffle(it.opts.slice()).map(v=>({v,pos:""})); Q.ans=it.a; }
+    else if(it.t==="form"){ Q.opts=[]; Q.ans=it.a; }
+    else if(it.t==="trans"){ Q.opts=shuffle(it.opts.slice()).map(v=>({v,pos:""})); Q.ans=it.a; }
+    else { ORD={pick:[],pool:shuffle(it.seq.map((t,i)=>({i,text:t,used:false})))}; Q.ans=it.seq.join(" "); }
+  }
+  render();
+  if(Q.type==="audio") setTimeout(()=>speak(Q.cur.en),240);
+  if(Q.type==="spell"||Q.type==="form") setTimeout(()=>{const e=document.getElementById("sin"); if(e) e.focus();},70);
+  sweep();
+}
+
+function quizBody(){
+  const it=Q.cur, isWord=!it.t, lv=isWord?it.lv:null;
+  const tag=`<div class="qtag ${isWord&&lv===3?"hot":""}">${typeLabel(Q.type)}</div>`;
+  const badge=isWord?`<div class="lvbadge ${LVC[lv]}">${LVT[lv]}</div>`:`<div class="lvbadge n2">综合任务</div>`;
+  const optHTML=(cls)=>Q.opts.map((o,i)=>`<button class="opt ${cls||""}" data-act="opt" data-i="${i}" data-v="${esc(o.v)}"><span class="k">${"ABCD"[i]}</span><span>${esc(o.v)}</span>${o.pos?`<span class="opos">${o.pos}</span>`:""}</button>`).join("");
+
+  if(!isWord){
+    if(Q.type==="cloze") return `<div class="qframe">${tag}${badge}
+        <div class="sent">${esc(it.s).replace("____","<u>____</u>")}</div></div>
+        <div class="opts">${optHTML()}</div>`;
+    if(Q.type==="form") return `<div class="qframe">${tag}${badge}
+        <div class="sent">${esc(it.s).replace("____","<u>____</u>")}</div>
+        <div class="spellbox"><input id="sin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填入正确形式"/><button class="btn pri" data-act="submit">确认</button></div></div>`;
+    if(Q.type==="order"){
+      const pool=ORD.pool.map((c,i)=>`<button class="chip" data-act="op" data-i="${i}" ${c.used?"disabled":""}>${esc(c.text)}</button>`).join("");
+      const picked=ORD.pick.map((c,i)=>`<button class="chip in" data-act="oc" data-i="${i}">${esc(c.text)}</button>`).join("");
+      return `<div class="qframe">${tag}${badge}
+        <div class="build"><div class="ordzh">${esc(it.zh)}</div>
+        <div class="slot ${ORD.pick.length?"":"empty"}">${picked}</div>
+        <div class="pool">${pool}</div>
+        <div class="row" style="justify-content:flex-end;margin-top:12px">
+          <button class="hbtn" data-act="oreset">清空</button>
+          <button class="btn pri" style="padding:8px 18px" data-act="ocheck">检查</button>
+        </div></div></div>`;
+    }
+    return `<div class="qframe">${tag}${badge}
+      <div class="sent" style="color:#ffce8a">${esc(it.zh)}</div>
+      <div class="hintline" style="margin-top:10px">选出语法正确、表意最准的一句</div></div>
+      <div class="opts">${optHTML("long")}</div>`;
+  }
+
+  if(Q.type==="spell"){
+    const slots=it.en.split("").map((c,i)=>{
+      if(c===" ") return `<span class="gap"></span>`;
+      return `<span class="sl">${i===0?c.toUpperCase():" "}</span>`;
+    }).join("");
+    return `<div class="qframe">${tag}${badge}
+      <div class="prompt cn" style="font-size:17px;color:#b9cbd8">${esc(it.cn)}
+        <span style="font-family:Rajdhani;font-size:11.5px;color:#5d7285;margin-left:8px;letter-spacing:.05em">${it.pos}</span></div>
+      <div class="spellhint">${slots}</div>
+      <div class="spellbox"><input id="sin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入完整单词"/><button class="btn pri" data-act="submit">确认</button></div>
+      <div class="small muted" style="margin-top:10px;font-size:11.5px;letter-spacing:.1em">${it.en.replace(/ /g,"").length} 个字母 · 回车提交</div></div>`;
+  }
+
+  if(Q.type==="audio") return `<div class="qframe">${tag}${badge}
+      <button class="spk" data-act="play">♪</button>
+      <div class="prompt" style="font-size:24px;color:#7fd6c8">点击喇叭重听</div>
+      <div class="hintline">选择你听到的词条释义</div>
+      <button class="hbtn" style="margin-top:14px" data-act="ahint">没有声音？给字母提示</button></div>
+      <div class="opts">${optHTML()}</div>`;
+
+  return `<div class="qframe">${tag}${badge}
+    <div class="prompt ${Q.type==="cn2en"?"cn":""}">${esc(Q.type==="en2cn"?it.en:it.cn)}</div>
+    ${Q.type==="cn2en"?`<div class="hintline" style="margin-top:8px">${it.pos}</div>`:""}
+    </div><div class="opts">${optHTML()}</div>`;
+}
+
+function vQuiz(){
+  const pc=Q.total?Math.round(Q.done/Q.total*100):0;
+  const acc=Q.done?Math.round(Q.right/Q.done*100):0;
+  return hud()+`
+  <div class="combat-top">
+    <span>TASK ${Math.min(Q.done+1,Q.total)}/${Q.total}</span>
+    <div class="ammo"><i style="width:${pc}%"></i></div>
+    <span class="combo ${Q.combo>=3?"on":""}">×${Q.combo||0}</span>
+    <span>HIT ${acc}%</span>
+  </div>
+  ${quizBody()}
+  <div class="fbk" id="fb"></div>
+  <div class="row" style="margin-top:14px;justify-content:space-between;align-items:center">
+    <button class="hbtn" data-act="abort">中止任务</button>
+    <span class="small muted">${Q.kind==="combat"?"句子题不重考，错题自动进敌情清单":"连续命中累积倍率"}</span>
+  </div>`;
+}
+
+function typeLabel(t){
+  return {en2cn:"IDENTIFY / 看英选中",cn2en:"RECALL / 看中选英",spell:"SPELL / 拼写补全",
+    audio:"LISTEN / 听音辨义",cloze:"CONTEXT / 句中填词",form:"FORM / 词形变化",
+    order:"SEQUENCE / 句子重排",trans:"TRANSLATE / 中译英"}[t]||"";
+}
+
+function commit(ok){
+  if(!Q||Q.answered) return;
+  Q.answered=true;
+  const it=Q.cur; Q.done++;
+  if(!it.t){
+    const rec=st(it.en);
+    S.type[Q.type]=S.type[Q.type]||[0,0]; S.type[Q.type][1]++;
+    if(ok){
+      rec.r++; rec.s=Math.min(3,rec.s+1); S.type[Q.type][0]++;
+      if(rec.s===1&&(it.lv===3||seen(it.en))&&!it._re&&Q.kind!=="drill"){
+        const re={en:it.en,cn:it.cn,pos:it.pos,lv:it.lv,u:it.u,_re:1};
+        Q.queue.splice(Math.min(3,Q.queue.length),0,re); Q.total++;
+      }
+    }
+    else{ rec.w++; rec.s=0; Q.wrong.push(it);
+      if(!Q.retry[it.en]&&Q.kind==="drill"){ Q.retry[it.en]=1; Q.queue.push(it); Q.total++; } }
+  }else{
+    S.stype[Q.type]=S.stype[Q.type]||[0,0]; S.stype[Q.type][1]++;
+    if(ok) S.stype[Q.type][0]++;
+    else Q.wrong.push({k:it.zh||it.a, zh:it.a, raw:it});
+  }
+  if(ok){ Q.right++; Q.combo++; Q.maxCombo=Math.max(Q.maxCombo,Q.combo); }
+  else Q.combo=0;
+  save(); lockUI(ok);
+  setTimeout(()=>{ if(Q&&Q.answered) nextQ(); }, ok?900:1700);
+}
+
+function lockUI(ok){
+  const fb=document.getElementById("fb"); if(!fb||!Q) return;
+  const it=Q.cur;
+  let main="", tip="";
+  if(!it.t){
+    main=`<b>${esc(it.en)}</b><span class="pp" style="color:#7f8d9c;font-family:Rajdhani;font-size:12px"> ${it.pos}</span> · ${esc(it.cn)}`;
+    tip=`等级：${LVN[it.lv]}（${LVT[it.lv]}）`;
+  }else{ main=it.a?`<b>${esc(it.a)}</b>`:""; tip=it.tip||""; }
+  fb.className="fbk show "+(ok?"ok":"no");
+  fb.innerHTML=`${ok?'<span class="pt">HIT</span>命中':'<span class="pt">MISS</span>脱靶'}
+    <span class="nx">${ok?"NEXT ›":"解析 ›"}</span>
+    ${ok?(main||""):(main?`<span style="color:#7f8d9c">正确答案　</span>`+main:"")}
+    ${tip?`<span class="tip">${esc(tip)}</span>`:""}`;
+
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.classList.add("lock");
+    if(b.getAttribute("data-v")===Q.ans) b.classList.add("ok");
+  });
+  const chosen=document.querySelector('.opt[data-clicked="1"]');
+  if(!ok&&chosen) chosen.classList.add("bad");
+
+  const [x,y]=centerOf(document.querySelector(".qframe")||document.body);
+  if(ok) hitFX(x,y); else missFX();
+}
+
+function pushHist(o){
+  if(!Array.isArray(S.hist)) S.hist=[];
+  o.t=Date.now();
+  S.hist.unshift(o);
+  if(S.hist.length>300) S.hist.length=300;
+}
+
+function finish(){
+  const R={right:Q.right,total:Q.total,wrong:Q.wrong,maxCombo:Q.maxCombo,unit:Q.unit,
+           title:Q.title,t0:Q.t0,kind:Q.kind};
+  const acc=Math.round(R.right/R.total*100);
+  if(Q.kind==="combat"){
+    const u=Q.unit, old=S.sect[u];
+    const pass=!!S.pass[u];
+    const coreW=Q.wrong.filter(w=>!w.t&&w.lv===3).length;
+    S.sect[u]={acc:Math.max(acc,old?old.acc:0),cleared:(old&&old.cleared)||(pass&&coreW<=2),date:Date.now()};
+    S.sentDone[u]={acc};
+  }
+  R.acc=acc;
+  pushHist({kind:R.kind,unit:R.unit||0,title:R.title,right:R.right,total:R.total,
+    acc:acc,secs:Math.round((Date.now()-R.t0)/1000),
+    weak:(R.wrong||[]).filter(w=>!w.t&&w.en).map(w=>w.en).slice(0,12)});
+  save(); RW=R.wrong; RES=R; Q=null;
+  if(acc>=80) SFX.clear();
+  VIEW="result"; render();
+}
+
+function vResult(){
+  const R=RES, acc=Math.round(R.right/R.total*100);
+  const secs=Math.round((Date.now()-R.t0)/1000);
+  const mm=Math.floor(secs/60), ss=secs%60;
+  const uniq=[],seen={};
+  R.wrong.forEach(w=>{const k=w.en||w.k; if(!seen[k]){seen[k]=1;uniq.push(w);}});
+  const coreW=uniq.filter(w=>!w.t&&w.lv===3).length;
+  const pass=S.pass[R.unit];
+  let verdict="", vcls="";
+  if(R.kind==="combat"&&R.unit){
+    if(!pass){ verdict="文本任务未完成 · 战区未肃清"; vcls="bad"; }
+    else if(coreW>2){ verdict="高危残留 "+coreW+" 项 · 需清剿"; vcls="bad"; }
+    else verdict="SECTOR CLEARED · 战区肃清";
+  }
+  const rows=uniq.slice(0,20).map(w=>{
+    const isW=!w.t;
+    const name=isW?w.en:(w.k||w.zh);
+    const pos=isW?`<span class="pp">${w.pos}</span>`:`<span class="pp">句子</span>`;
+    const lvl=isW?`<span class="pp" style="color:${w.lv===3?'#ffb648':w.lv===2?'#2fd6c0':'#66798a'}">${LVN[w.lv]}</span>`:"";
+    return `<div class="wr"><b>${esc(name)}${pos}${lvl}</b><span>${esc(isW?w.cn:w.zh)}</span></div>`;
+  }).join("");
+  return hud()+`
+  <div class="result-head">
+    <div class="kicker">${esc(R.title)}</div>
+    <div class="bignum" style="margin-top:6px">${acc}%</div>
+    <p>命中 ${R.right} / ${R.total} · 用时 ${mm}分${String(ss).padStart(2,"0")}秒 · 最高连击 ×${R.maxCombo}</p>
+    ${verdict?`<div class="verdict ${vcls}" style="margin-top:14px">${verdict}</div>`:""}
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="wronglist" style="border:none;margin:0;padding:0">
+      <h4>NOT CLEARED · 本轮未清除（${uniq.length}）</h4>
+      ${rows||`<div class="small muted" style="padding:8px 0">全部命中，没有残留。</div>`}
+    </div>
+    <div class="row" style="margin-top:18px">
+      ${uniq.length?`<button class="btn warn" style="flex:1" data-act="drill">残余清剿</button>`:""}
+      ${R.kind==="combat"?`<button class="btn" style="flex:1" data-act="passage" data-u="${R.unit}">${pass?"重做文本":"进入情报文本"}</button>`:""}
+      <button class="btn pri" style="flex:1" data-act="map">返回战区</button>
+    </div>
+  </div>`;
+}
+
+function vPassage(){
+  const p=PASSAGE[PASS.CUR];
+  const body=p.text.replace(/\{\{(\d+)\}\}/g,(m,n)=>{
+    const b=p.blanks[+n-1];
+    const w=Math.max(56,(b.a.length-b.h.length)*13+20);
+    return `<span class="bk"><i>${b.h}</i><input data-i="${n}" style="width:${w}px" autocomplete="off" autocapitalize="off" spellcheck="false"/></span>`;
+  });
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">SECTOR ${String(PASS.CUR).padStart(2,"0")} / INTEL TEXT</div>
+      <h2 style="margin-top:2px;font-size:17px">${esc(p.title)}</h2>
+      <p>首字母填空 · ${p.blanks.length} 空 · 正确率 ≥70% 视为通过</p></div>
+    <button class="hbtn" data-act="map">返回</button>
+  </div>
+  <div class="panel">
+    <div class="passage">${body}</div>
+    <div class="row" style="margin-top:20px">
+      <button class="btn pri" style="flex:1" data-act="pcheck">提交批改</button>
+      <button class="hbtn" data-act="preset">重置</button>
+    </div>
+    <div class="fbk" id="pfb"></div>
+  </div>`;
+}
+function gradePassage(){
+  const p=PASSAGE[PASS.CUR]; let r=0;
+  document.querySelectorAll(".passage input").forEach(inp=>{
+    const i=+inp.getAttribute("data-i")-1, ans=p.blanks[i].a.toLowerCase();
+    const v=inp.value.trim().toLowerCase();
+    inp.value=p.blanks[i].a;
+    if(v===ans){ r++; inp.classList.add("good"); inp.classList.remove("bad"); }
+    else { inp.classList.add("bad"); inp.classList.remove("good"); }
+  });
+  const t=p.blanks.length, pc=Math.round(r/t*100);
+  S.pass[PASS.CUR]={r,t,date:Date.now()};
+  pushHist({kind:"passage",unit:PASS.CUR,title:"SECTOR "+String(PASS.CUR).padStart(2,"0")+" · 情报文本",
+    right:r,total:t,acc:pc,secs:0,weak:[]});
+  save();
+  const fb=document.getElementById("pfb");
+  fb.className="fbk show "+(pc>=70?"ok":"no");
+  fb.innerHTML=`<span class="pt">${pc>=70?"CLEAR":"LOW"}</span>批改完成 ${r}/${t}（${pc}%）${pc>=70?"　文本情报已通过验证":"　低于 70%，建议重做"}`;
+  if(pc>=70) SFX.clear(); else missFX();
+}
+
+function vIntel(){
+  const weak=ALL.filter(x=>{const o=S.stat[x.en];return o&&o.w>0&&!mastered(x.en);})
+    .sort((a,b)=>(S.stat[b.en].w-S.stat[a.en].w)||(a.lv-b.lv));
+  const list=weak.length?weak.map(x=>`
+    <div class="wr"><b>${esc(x.en)}<span class="pp">${x.pos}</span><span class="pp" style="color:${x.lv===3?'#ffb648':x.lv===2?'#2fd6c0':'#66798a'}">${LVN[x.lv]}</span></b>
+    <span>${esc(x.cn)} · 失误 ${S.stat[x.en].w}</span></div>`).join("")
+    :`<div class="empty">暂无未清除目标</div>`;
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">INTEL LIST</div><h2>敌情清单</h2><p>未清除目标，按失误次数排序</p></div>
+    <button class="hbtn" data-act="map">返回</button>
+  </div>
+  <div class="panel">
+    <div class="wronglist" style="border:none;margin:0;padding:0">${list}</div>
+    ${weak.length?`<button class="btn warn full" style="margin-top:16px" data-act="drill">清剿前 ${Math.min(weak.length,24)} 项</button>`:""}
+  </div>`;
+}
+
+function vRecs(){
+  const H=S.hist||[];
+  const n=H.length;
+  const avg=n?Math.round(H.reduce((a,x)=>a+(x.acc||0),0)/n):0;
+  const best=n?Math.max.apply(null,H.map(x=>x.acc||0)):0;
+  const wset={}; H.forEach(x=>(x.weak||[]).forEach(w=>{wset[w]=1;}));
+  const wnum=Object.keys(wset).length;
+  const KM={combat:"战区攻坚",drill:"残余清剿",final:"全域围剿",passage:"情报文本"};
+  const p2=v=>String(v).padStart(2,"0");
+  const list=n?H.map(function(x){
+    const d=new Date(x.t);
+    const ds=(d.getMonth()+1)+"/"+d.getDate()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
+    const c=x.acc>=80?"#2fd6c0":x.acc>=60?"#ffb648":"#ff5340";
+    const sec=x.secs?((x.secs>=60?Math.floor(x.secs/60)+"分":"")+p2(x.secs%60)+"秒"):"--";
+    const nm=x.kind==="combat"?("SECTOR "+p2(x.unit||0)+" · 战区攻坚")
+      :x.kind==="passage"?("SECTOR "+p2(x.unit||0)+" · 情报文本")
+      :x.kind==="drill"?"残余清剿"
+      :x.kind==="final"?"全域围剿"
+      :(x.title||"训练");
+    return `<div class="rc">
+      <div class="rct"><b>${esc(nm)}</b><span class="mono">${ds}</span></div>
+      <div class="rcb"><div class="rcp" style="color:${c}">${x.acc}%</div>
+        <div class="rcm">命中 ${x.right}/${x.total} · 用时 ${sec}${x.weak&&x.weak.length?" · 残留 "+x.weak.length+" 词":""}</div></div>
+      ${x.weak&&x.weak.length?`<div class="rcw">${x.weak.map(w=>`<i>${esc(w)}</i>`).join("")}</div>`:""}
+    </div>`;
+  }).join(""):`<div class="recempty">还没有训练记录，先去战区打一场。</div>`;
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">TRAINING LOG</div><h2>我的记录</h2>
+      <p>攻坚、清剿、文本批改，每场都记在这里</p></div>
+    <button class="hbtn" data-act="map">返回战区</button>
+  </div>
+  <div class="statgrid">
+    <div><b>${n}</b><span>训练次数</span></div>
+    <div><b style="color:#ffb648">${n?avg+"%":"--"}</b><span>平均命中率</span></div>
+    <div><b style="color:#2fd6c0">${n?best+"%":"--"}</b><span>单次最高</span></div>
+    <div><b style="color:#ff5340">${wnum}</b><span>累计残留词</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="kicker" style="margin-bottom:10px">HISTORY · 全部记录（${n}）</div>
+    <div class="rclist">${list}</div>
+  </div>
+  ${n?`<div class="row" style="margin-top:12px"><button class="btn ghost" style="flex:1;font-size:12px" data-act="clearlog">清空记录列表</button></div>`:""}`;
+}
+
+function vReport(){
+  const types=[["en2cn","看英选中"],["cn2en","看中选英"],["spell","拼写补全"],
+    ["audio","听音辨义"],["cloze","句中填词"],["form","词形变化"],
+    ["order","句子重排"],["trans","中译英辨析"]];
+  const rows=types.map(([k,n])=>{
+    const v=S.type[k]||S.stype[k]||[0,0];
+    const p=v[1]?Math.round(v[0]/v[1]*100):0;
+    const c=p>=80?"#2fd6c0":p>=60?"#ffb648":"#ff5340";
+    return `<div class="dr"><div class="n"><span>${n}</span></div>
+      <div class="g"><i style="width:${v[1]?p:0}%;background:${c}"></i></div>
+      <div class="v">${v[1]?p+"%":"--"}</div></div>`;
+  }).join("");
+  let lvRows="";
+  [3,2,1].forEach(l=>{
+    const list=ALL.filter(x=>x.lv===l);
+    const ok=list.filter(x=>mastered(x.en)).length;
+    lvRows+=`<div class="dr"><div class="n"><span>${LVN[l]} · ${LVT[l]}</span></div>
+      <div class="g"><i style="width:${Math.round(ok/list.length*100)}%;background:${l===3?"#ffb648":l===2?"#2fd6c0":"#5a6c7c"}"></i></div>
+      <div class="v">${ok}/${list.length}</div></div>`;
+  });
+  const weak=ALL.filter(x=>{const o=S.stat[x.en];return o&&o.w>0&&!mastered(x.en);}).length;
+  const cleared=Object.keys(S.sect).filter(k=>S.sect[k].cleared).length;
+  return hud()+`
+  <div class="sect-head">
+    <div><div class="kicker">AFTER ACTION REPORT</div><h2>战后复盘</h2><p>命中率与清除率统计</p></div>
+    <button class="hbtn" data-act="map">返回</button>
+  </div>
+  <div class="statgrid">
+    <div><b>${cleared}/5</b><span>战区肃清</span></div>
+    <div><b style="color:#2fd6c0">${totalMastered()}</b><span>已清除词条</span></div>
+    <div><b style="color:#ffb648">${overallAcc()||"--"}%</b><span>总命中率</span></div>
+    <div><b style="color:#ff5340">${weak}</b><span>残留目标</span></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="kicker" style="margin-bottom:12px">按题型命中率</div>
+    <div class="diag">${rows}</div>
+    <div class="kicker" style="margin:20px 0 12px">按等级清除度</div>
+    <div class="diag">${lvRows}</div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn pri" style="flex:1" data-act="code">上交战绩码</button>
+    <button class="btn ghost" style="flex:1" data-act="final">全域围剿</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" style="flex:1;font-size:12px" data-act="recs">我的记录</button>
+    <button class="btn ghost" style="flex:1;font-size:12px" data-act="reset">清空作战记录</button>
+  </div>`;
+}
+
+/* ============ 事件 ============ */
+document.addEventListener("click",function(e){
+  const el=e.target.closest("[data-act]");
+  if(!el) return;
+  const act=el.getAttribute("data-act");
+  ac();
+
+  if(act==="boot"){ Q=null; VIEW="boot"; render(); }
+  else if(act==="login"||act==="relogin"){ Q=null; VIEW="login"; TMSG=""; render(); }
+  else if(act==="enlist"){
+    const n=(document.getElementById("uname")||{}).value||"";
+    const k=(document.getElementById("ukey")||{}).value||"";
+    const nn=n.trim().slice(0,12), kk=k.trim().slice(0,16);
+    if(!nn||!kk){ TMSG="代号和邀请码都要填。"; render(); return; }
+    S.user={n:nn,k:kk}; save(); SFX.scan();
+    VIEW=S.plays>0?"map":"boot"; render();
+  }
+  else if(act==="code"){ Q=null; VIEW="code"; render(); }
+  else if(act==="copycode"){
+    const box=document.getElementById("codebox");
+    const txt=box?box.textContent:"";
+    const done=()=>{ if(box){ box.style.color="#2fd6c0"; setTimeout(()=>box.style.color="",900); } SFX.tap(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(done); }
+    else{
+      const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); done();
+    }
+  }
+  else if(act==="teacher"){ Q=null; if(!TK_OK) TMSG=""; VIEW="squad"; render(); }
+  else if(act==="tlogin"){
+    const v=((document.getElementById("tkey")||{}).value||"").trim();
+    TK_PASS=v;
+    if(v.toUpperCase()===TKEY){ TK_OK=true; TMSG=""; }
+    else TMSG="口令不正确。";
+    render();
+  }
+  else if(act==="cloudpush"){
+    if(!cloudOn()) return;
+    CD_STATE="上传中…"; render();
+    cloudPush(buildRecord()).then(r=>{
+      CD_STATE = r===true ? "已上传云端，教官那边可以直接拉取。" :
+                 r===null ? "未配置云端。" :
+                 r==="NET" ? "网络不通，已保留本地战绩码。" : "上传被拒绝（"+r+"），请检查数据表配置。";
+      render();
+    });
+  }
+  else if(act==="cloudsync"){
+    if(!cloudOn()||!TK_PASS) return;
+    TMSG="同步中…"; render();
+    cloudPull(TK_PASS).then(list=>{
+      let n=0;
+      (list||[]).forEach(d=>{
+        if(!d||!d.n) return;
+        const i=RECS.findIndex(r=>r.n+"|"+(r.k||"")===d.n+"|"+(d.k||""));
+        if(i>=0){ if((d.t||0)>=(RECS[i].t||0)) RECS[i]=d; } else RECS.push(d);
+        n++;
+      });
+      RECS.sort((a,b)=>(b.a||0)-(a.a||0));
+      TMSG=n?`云端已同步 ${n} 条记录`:"云端暂无记录";
+      render();
+    }).catch(e=>{ TMSG="同步失败："+(e&&e.message?e.message:"口令或接口异常"); render(); });
+  }
+  else if(act==="parse"){
+    const raw=((document.getElementById("raw")||{}).value||"");
+    const lines=raw.split(/[\n\r]+/).map(x=>x.trim()).filter(Boolean);
+    let ok=0,bad=0;
+    lines.forEach(l=>{
+      const d=parseRecord(l);
+      if(!d){ bad++; return; }
+      const key=d.n+"|"+(d.k||"");
+      const i=RECS.findIndex(r=>r.n+"|"+(r.k||"")===key);
+      if(i>=0){ if((d.t||0)>=(RECS[i].t||0)) RECS[i]=d; }
+      else RECS.push(d);
+      ok++;
+    });
+    RECS.sort((a,b)=>(b.a||0)-(a.a||0));
+    TMSG=ok?`已收录 ${ok} 条${bad?`，${bad} 条无法识别`:""}`:"没有识别到有效战绩码。";
+    render();
+  }
+  else if(act==="clearlist"){ if(confirm("清空已收录的学员列表？")){ RECS=[]; TMSG=""; render(); } }
+  else if(act==="csv"){ if(RECS.length) squadCSV(); }
+  else if(act==="map"){ if(!myName()){ VIEW="login"; render(); return; } Q=null; VIEW="map"; render(); }
+  else if(act==="prep"){ CUR=+el.getAttribute("data-u"); VIEW="prep"; render(); }
+  else if(act==="flip"){
+    const was=el.classList.contains("open");
+    el.classList.toggle("open");
+    if(!was){
+      const en=el.getAttribute("data-en");
+      if(en){ if(!S.seen)S.seen={}; S.seen[en]=1; save(); }
+    }
+    SFX.tap();
+  }
+  else if(act==="flipall"){ document.querySelectorAll(".ic").forEach(c=>c.classList.add("open")); }
+  else if(act==="combat"){
+    const u=+el.getAttribute("data-u");
+    if(!unlocked(u)) return;
+    S.plays++; save(); SFX.scan();
+    VIEW="quiz"; startCombat(u);
+  }
+  else if(act==="passage"){ PASS={CUR:+el.getAttribute("data-u")}; VIEW="passage"; render(); }
+  else if(act==="pcheck"){ gradePassage(); }
+  else if(act==="preset"){ render(); }
+  else if(act==="opt"){
+    if(!Q||Q.answered) return;
+    el.setAttribute("data-clicked","1");
+    commit(el.getAttribute("data-v")===Q.ans);
+  }
+  else if(act==="submit"){
+    const inp=document.getElementById("sin"); if(!inp||!Q||Q.answered) return;
+    const v=inp.value.trim().toLowerCase(); if(!v) return;
+    commit(v===Q.ans.toLowerCase());
+  }
+  else if(act==="play"){ if(Q&&Q.cur&&Q.cur.en) speak(Q.cur.en); }
+  else if(act==="ahint"){
+    if(!Q||!Q.cur||!Q.cur.en) return;
+    const p=document.querySelector(".prompt");
+    if(p){ p.textContent=Q.cur.en.split("").map((c,i)=>i===0?c:/[a-zA-Z]/.test(c)?"_":c).join(" ");
+      p.style.fontSize="22px"; p.style.letterSpacing=".26em"; }
+    el.style.display="none";
+  }
+  else if(act==="op"){
+    if(!Q||Q.answered||!ORD) return;
+    const c=ORD.pool[+el.getAttribute("data-i")]; if(c.used) return;
+    c.used=true; ORD.pick.push(c); render(true);
+  }
+  else if(act==="oc"){
+    if(!Q||Q.answered||!ORD) return;
+    const c=ORD.pick.splice(+el.getAttribute("data-i"),1)[0]; if(c) c.used=false;
+    render(true);
+  }
+  else if(act==="oreset"){ if(ORD){ORD.pick=[];ORD.pool.forEach(c=>c.used=false);} render(true); }
+  else if(act==="ocheck"){ if(!Q||Q.answered) return; commit(ORD.pick.map(c=>c.text).join(" ")===Q.ans); }
+  else if(act==="abort"){ if(confirm("中止任务？已作答的记录会保留。")){ Q=null; VIEW="map"; render(); } }
+  else if(act==="drill"){ startDrill(); }
+  else if(act==="final"){ S.plays++; save(); startFinal(); }
+  else if(act==="intel"){ Q=null; VIEW="intel"; render(); }
+  else if(act==="report"){ Q=null; VIEW="report"; render(); }
+  else if(act==="recs"){ Q=null; VIEW="recs"; render(); }
+  else if(act==="clearlog"){ if(confirm("清空训练记录列表？（战绩与进度不受影响）")){ S.hist=[]; save(); render(); } }
+  else if(act==="reset"){
+    if(confirm("清空全部作战记录？")){ localStorage.removeItem(KEY); S=load(); VIEW="boot"; render(); }
+  }
+});
+
+document.addEventListener("keydown",function(e){
+  if(VIEW!=="quiz"||!Q) return;
+  if(Q.type==="spell"||Q.type==="form"){
+    if(e.key==="Enter"){ const b=document.querySelector('[data-act="submit"]'); if(b) b.click(); }
+    return;
+  }
+  if(Q.type==="order") return;
+  let i=-1;
+  if(e.key>="1"&&e.key<="4") i=+e.key-1;
+  else if(/^[a-dA-D]$/.test(e.key)) i="abcd".indexOf(e.key.toLowerCase());
+  if(i>=0){ const b=document.querySelector(`.opt[data-i="${i}"]`); if(b) b.click(); }
+});
 
 render();
 </script>
