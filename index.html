@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>特战词汇特训</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",system-ui,sans-serif}
+body{background:#0b0b0b;color:#e8e8e8;min-height:100vh;padding:16px}
+.container{max-width:720px;margin:0 auto}
+h1,h2,h3{text-align:center}
+.card{background:#151518;border:1px solid #282830;border-radius:12px;padding:20px;margin-bottom:16px}
+button{width:100%;padding:12px;border:none;border-radius:8px;font-size:16px;margin:6px 0;cursor:pointer;background:#7b4226;color:#fff}
+button.secondary{background:#222}
+button:disabled{opacity:0.45;cursor:not-allowed}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px}
+.tag{display:inline-block;background:#442818;color:#ffd8b0;padding:3px 8px;border-radius:99px;margin:3px;font-size:13px}
+.stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222}
+.grid-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat-box{background:#19191f;padding:12px;border-radius:8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+
+<script>
+const STORAGE_KEY = "vocabQuestRecords";
+const state = {
+  screen: "home",
+  records: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
+  vocab: [],
+  pool: [],
+  current: null,
+  score: 0,
+  total: 0,
+  wrong: [],
+  sessionStart: null,
+  sessionName: ""
+};
+
+function saveRecords(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+}
+
+function addRecord(item){
+  state.records.unshift(item);
+  saveRecords();
+}
+
+function render(){
+  const app = document.getElementById("app");
+  if(state.screen === "home"){
+    app.innerHTML = `
+      <div class="card">
+        <h1>特战词汇特训</h1>
+        <p style="text-align:center;opacity:0.7;margin:10px 0">导入词库开始自测</p>
+        <textarea id="libInput" placeholder="一行一个，格式：英文 中文" rows="8"></textarea>
+        <button onclick="startTrain()">开始训练</button>
+        <button class="secondary" onclick="goRecords()">我的记录</button>
+      </div>
+    `;
+  }else if(state.screen === "records"){
+    const totalTrain = state.records.length;
+    const avgRate = totalTrain ? (state.records.reduce((s,r)=>s+r.rate,0)/totalTrain).toFixed(1) : 0;
+    const best = state.records.reduce((m,r)=>Math.max(m,r.rate),0);
+    app.innerHTML = `
+      <div class="card">
+        <h2>我的记录</h2>
+        <div class="grid-stats">
+          <div class="stat-box"><div>训练次数</div><div style="font-size:22px">${totalTrain}</div></div>
+          <div class="stat-box"><div>平均命中率</div><div style="font-size:22px">${avgRate}%</div></div>
+          <div class="stat-box"><div>最高命中率</div><div style="font-size:22px">${best}%</div></div>
+          <div class="stat-box"><div>累计错词场次</div><div style="font-size:22px">${state.records.filter(r=>r.wrongCount>0).length}</div></div>
+        </div>
+        <button class="secondary" onclick="goHome()">返回</button>
+      </div>
+      ${state.records.map(r=>`
+        <div class="card">
+          <div class="stat-row"><span>${r.name}</span><span>${r.time}</span></div>
+          <div class="stat-row"><span>命中 ${r.ok}/${r.total}</span><span>命中率 ${r.rate}%</span></div>
+          <div style="margin-top:8px">${r.wrongWords.map(w=>`<span class="tag">${w}</span>`).join("")}</div>
+        </div>
+      `).join("")}
+    `;
+  }else if(state.screen === "quiz"){
+    const q = state.current;
+    if(!q){
+      finishSession();
+      return;
+    }
+    app.innerHTML = `
+      <div class="card">
+        <h3>${state.sessionName}</h3>
+        <div style="font-size:24px;margin:16px 0;text-align:center">${q.question}</div>
+        <input id="ansInput" placeholder="输入答案" autofocus>
+        <button onclick="checkAnswer()">提交</button>
+        <button class="secondary" onclick="skipOne()">跳过</button>
+      </div>
+    `;
+  }else if(state.screen === "result"){
+    app.innerHTML = `
+      <div class="card">
+        <h2>训练完成</h2>
+        <div class="stat-row"><span>总题数</span><span>${state.total}</span></div>
+        <div class="stat-row"><span>答对</span><span>${state.score}</span></div>
+        <div class="stat-row"><span>命中率</span><span>${state.total?((state.score/state.total)*100).toFixed(1):0}%</span></div>
+        <div style="margin-top:10px">${state.wrong.length?`<p>错词：</p>${state.wrong.map(w=>`<span class="tag">${w}</span>`).join("")}`:"<p>全部正确！</p>"}</div>
+        <button onclick="goHome()">返回首页</button>
+      </div>
+    `;
+  }
+}
+
+function goHome(){ state.screen="home"; render(); }
+function goRecords(){ state.screen="records"; render(); }
+
+function startTrain(){
+  const raw = document.getElementById("libInput").value.trim();
+  if(!raw){alert("粘贴词库");return}
+  state.vocab = raw.split("\n").map(line=>{
+    const [en,zh] = line.split(/\s+/);
+    return {en,zh}
+  }).filter(x=>x.en && x.zh);
+  state.pool = [...state.vocab];
+  state.score = 0;
+  state.total = 0;
+  state.wrong = [];
+  state.sessionStart = new Date();
+  state.sessionName = "词汇自测";
+  pickNext();
+  state.screen = "quiz";
+  render();
+}
+
+function pickNext(){
+  if(state.pool.length === 0){ state.current = null; return }
+  const idx = Math.floor(Math.random()*state.pool.length);
+  state.current = state.pool.splice(idx,1)[0];
+}
+
+function checkAnswer(){
+  const input = document.getElementById("ansInput").value.trim();
+  const q = state.current;
+  state.total++;
+  if(input === q.zh || input === q.en){
+    state.score++;
+  }else{
+    state.wrong.push(q.en + " / " + q.zh);
+  }
+  pickNext();
+  render();
+}
+
+function skipOne(){
+  state.total++;
+  state.wrong.push(state.current.en + " / " + state.current.zh);
+  pickNext();
+  render();
+}
+
+function finishSession(){
+  const end = new Date();
+  const rate = state.total ? ((state.score / state.total) * 100).toFixed(1) : 0;
+  addRecord({
+    name: state.sessionName,
+    time: end.toLocaleString(),
+    ok: state.score,
+    total: state.total,
+    rate: Number(rate),
+    wrongCount: state.wrong.length,
+    wrongWords: state.wrong
+  });
+  state.screen = "result";
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
